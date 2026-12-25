@@ -1,0 +1,85 @@
+name: Сайт стендов ЭРА
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: era-stands-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Проверить каталог и собрать сайт
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      publish: ${{ steps.pages.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Проверить JavaScript и собрать статические файлы
+        run: |
+          node --check public/app.js
+          python3 build_site.py
+      - name: Проверить настройки GitHub Pages
+        id: pages
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          status=$(curl --silent --show-error --retry 2 -o "$RUNNER_TEMP/era-pages.json" -w '%{http_code}' \
+            -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/pages")
+          case "$status" in
+            200)
+              if jq -e '.build_type == "workflow"' "$RUNNER_TEMP/era-pages.json" >/dev/null; then
+                echo "publish=true" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+              ;;
+            403|404) ;;
+            *) echo "::error::GitHub Pages API returned HTTP $status"; exit 1 ;;
+          esac
+          echo "publish=false" >> "$GITHUB_OUTPUT"
+          echo "Сайт собран без публикации. Проверьте доступность Pages и источник GitHub Actions в Settings → Pages." >> "$GITHUB_STEP_SUMMARY"
+      - name: Сохранить архив для самостоятельного размещения
+        if: steps.pages.outputs.publish != 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: era-qr-stands
+          path: dist/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 3
+      - name: Передать сайт в GitHub Pages
+        if: steps.pages.outputs.publish == 'true'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist/
+
+  deploy:
+    name: Опубликовать на GitHub Pages
+    needs: build
+    if: needs.build.outputs.publish == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Опубликовать проверенную сборку
+        id: deployment
+        uses: actions/deploy-pages@v4
