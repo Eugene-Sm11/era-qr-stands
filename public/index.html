@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Мобильный помощник у стенда фитосвета ЭРА: модели стенда, демонстрация в действии, аудиогид и опыт владельцев.">
+  <title>ЭРА. Ближе к свету</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="shell" id="app" hidden>
+    <div class="sticky-top">
+      <header class="top">
+        <a class="logo" href="#stand" aria-label="ЭРА, ко всем моделям стенда">
+          <img src="./assets/brand/era_logo.webp" alt="ЭРА">
+        </a>
+        <div class="brand-meta">
+          <span class="project">Ближе к свету</span>
+          <span class="stand-pill" id="stand-badge"></span>
+        </div>
+        <button type="button" class="menu" data-menu aria-label="Открыть навигацию стенда">
+          <span></span><span></span><span></span>
+        </button>
+      </header>
+      <div class="audio-dock" id="audio-dock"></div>
+    </div>
+    <main id="screen" tabindex="-1"><p class="message" role="status">Загрузка…</p></main>
+  </div>
+
+  <section class="desktop" id="desktop" hidden>
+    <div>
+      <img class="desktop-logo" src="./assets/brand/era_logo.webp" alt="ЭРА">
+      <h1>Откройте на смартфоне</h1>
+      <p>«ЭРА. Ближе к свету» помогает познакомиться с фитолампами прямо у торгового стенда.</p>
+      <div id="desktop-qr"></div>
+    </div>
+  </section>
+
+  <dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+    <div class="sheet-inner" id="sheet-content"></div>
+  </dialog>
+
+  <dialog class="story-dialog" id="story-dialog" aria-label="Видеоотзывы покупателей">
+    <div class="story-shell" id="story-content"></div>
+  </dialog>
+
+  <audio id="guide-audio" preload="none"></audio>
+  <noscript><p class="message">Включите JavaScript, чтобы открыть помощник ЭРА.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,2332 @@
+{
+  "schemaVersion": 2,
+  "project": "ЭРА. Ближе к свету",
+  "mode": "stand_consultant",
+  "defaultStand": "small",
+  "defaultPilotProductId": "B0061430",
+  "publicStatuses": [
+    "pilot_ready",
+    "pilot_accessory",
+    "ready"
+  ],
+  "commonMedia": {
+    "logo": "assets/brand/era_logo.webp",
+    "greetingScript": "Здравствуйте! Выбираете фитолампу? Давайте посмотрим, какой подойдёт именно вам.",
+    "captionsReviewRequired": true
+  },
+  "stands": {
+    "small": {
+      "name": "Маленький",
+      "uniqueProductIds": [
+        "fito-10w-t5-pfr-slim-gr",
+        "fito-35w-ra90",
+        "fito-18w-t5-ra90",
+        "fito-hanger",
+        "fito-holder-e27-3-m",
+        "B0061430",
+        "fito-20w-ra90-e27",
+        "fito-4x10w-line-ra90-timer",
+        "fito-40w-aled-ral"
+      ],
+      "uniqueCount": 9
+    },
+    "medium": {
+      "name": "Средний",
+      "uniqueProductIds": [
+        "fito-10w-t5-pfr-slim-gr",
+        "fito-40w-aled-ral",
+        "fito-strip-light-ra90-27w-3m-12v-ip65",
+        "fito-20w-ra90-e27",
+        "fito-25w-rb-e27",
+        "fito-4x10w-line-ra90-timer",
+        "B0061430",
+        "fito-holder-cap-light",
+        "fito-e27-clip",
+        "fito-holder-e27-3-m",
+        "fito-hanger",
+        "ft-c7-plug-3",
+        "fito-9w-t5-ra90",
+        "fito-14w-t5-ra90",
+        "fito-35w-ra90"
+      ],
+      "uniqueCount": 15
+    },
+    "large": {
+      "name": "Большой",
+      "uniqueProductIds": [
+        "fito-10w-t5-pl-slim-gr",
+        "fito-10w-t5-pfr-slim-gr",
+        "fito-40w-aled-ral",
+        "fito-80w-ra90-led-y",
+        "fito-strip-light-ra90-27w-3m-12v-ip65",
+        "fito-strip-light-rb-45w-5m-12v-ip65",
+        "fito-20w-ra90-e27",
+        "fito-25w-rb-e27",
+        "fito-4x10w-line-ra90-timer",
+        "fito-24w-rb-e27-fold",
+        "B0061430",
+        "fito-65w-pfr-e27-gr",
+        "fito-holder-cap-light",
+        "fito-e27-clip",
+        "fito-18w-ra90-e27",
+        "4x-iec-c7-2pin-timer",
+        "fito-holder-e27-1-5-m",
+        "fito-holder-e27-3-m",
+        "ft-c7-plug-1-5",
+        "fito-hanger",
+        "ft-c7-plug-3",
+        "fito-9w-t5-ra90",
+        "fito-14w-t5-ra90",
+        "fito-18w-t5-ra90",
+        "fito-9w-t5-n",
+        "fito-14w-t5-n",
+        "fito-16w-t5-n",
+        "fito-35w-ra90"
+      ],
+      "uniqueCount": 28
+    }
+  },
+  "products": [
+    {
+      "id": "fito-10w-t5-pl-slim-gr",
+      "sku": "FITO-10W-T5-PL-Slim-GR",
+      "skuAsProvided": "FITO-10W-Т5-PL-Slim-GR",
+      "kind": "grow_light",
+      "status": "ready",
+      "name": "Линейный светильник Т5 Slim розовый 10 Вт",
+      "article": "Б0066958",
+      "attributes": {
+        "powerW": 10,
+        "photonFluxUmolS": 18,
+        "photonFluxMethod": "расчётные данные производителя",
+        "spectrum": "Красно-синий",
+        "lightColor": "Розовое свечение",
+        "colorTemperatureK": 1300,
+        "ip": "IP20",
+        "dimensionsMm": "535×22,5×15",
+        "voltageV": {
+          "min": 220,
+          "max": 240
+        },
+        "warrantyYears": 2,
+        "ledCount": 32
+      },
+      "media": {
+        "product": "assets/products/B0066958/product.jpg",
+        "gallery": [
+          "assets/products/B0066958/gallery_1.jpg",
+          "assets/products/B0066958/gallery_2.jpg",
+          "assets/products/B0066958/gallery_3.jpg",
+          "assets/products/B0066958/gallery_4.jpg",
+          "assets/products/B0066958/gallery_5.jpg",
+          "assets/products/B0066958/gallery_6.jpg"
+        ],
+        "audio": {
+          "src": "assets/audio/B0066958.mp3",
+          "transcript": "Линейный фитосветильник мощностью 10 Вт создан для дополнительного освещения рассады и комнатных растений. Светодиоды формируют розовое свечение, ориентированное на поддержку фотосинтеза и роста. Тонкий корпус Slim удобно разместить над растениями на подоконнике, стеллаже или в небольшой теплице.",
+          "durationSec": 20
+        },
+        "light": {
+          "off": "assets/products/B0066958/light_off.jpg",
+          "on": "assets/products/B0066958/light_on.jpg",
+          "kind": "photo"
+        }
+      },
+      "purchase": {
+        "showPackage": false,
+        "price": null,
+        "stock": null,
+        "shelfLocation": null
+      },
+      "group": "luminaires",
+      "shape": "linear",
+      "shortName": "Т5 Slim розовый · 10 Вт",
+      "summary": "Тонкий линейный корпус 53 см с розовым свечением для рассады и полок.",
+      "chips": [
+        "10 Вт",
+        "53 см",
+        "Розовый"
+      ],
+      "reviews": [
+        {
+          "id": "b0066958-v1",
+          "kind": "video",
+          "date": "2026-01-22",
+          "title": "Лампа для домашних орхидей",
+          "quote": "Хорошая светодиодная лампа, заказала для орхидей.",
+          "src": "assets/reviews/B0066958/video_1.mp4",
+          "poster": "assets/reviews/B0066958/video_1.jpg"
+        },
+        {
+          "id": "b0066958-t2",
+          "kind": "text",
+          "date": "2026-03-01",
+          "title": "Подключение через розетку с таймером",
+          "quote": "Супер, всё отлично. Работает несколько месяцев. Подключила через таймер-розетку, сама включается и выключается."
+        },
+        {
+          "id": "b0066958-t3",
+          "kind": "text",
+          "date": "2026-02-04",
+          "title": "Роза дала новые побеги",
+          "quote": "С этим светильником цветочки почувствовали себя намного лучше, даже роза «ожила», дала новые побеги, хотя уже и не думали, что выживет."
+        }
+      ]
+    },
+    {
+      "id": "fito-10w-t5-pfr-slim-gr",
+      "sku": "FITO-10W-T5-PFR-Slim-GR",
+      "skuAsProvided": "FITO-10W-Т5-PFR-Slim-GR",
+      "kind": "grow_light",
+      "status": "ready",
+      "name": "Линейный светильник Т5 Slim полный спектр 10 Вт",
+      "article": "Б0066968",
+      "attributes": {
+        "powerW": 10,
+        "photonFluxUmolS": 18,
+        "photonFluxMethod": "расчётные данные производителя",
+        "spectrum": "Полный спектр",
+        "colorTemperatureK": 4000,
+        "ra": "90",
+        "ip": "IP20",
+        "dimensionsMm": "535×22,5×15",
+        "voltageV": {
+          "min": 220,
+          "max": 240
+        },
+        "warrantyYears": 2,
+        "ledCount": 32
+      },
+      "media": {
+        "product": "assets/products/B0066968/product.jpg",
+        "gallery": [
+          "assets/products/B0066968/gallery_1.jpg",
+          "assets/products/B0066968/gallery_2.jpg",
+          "assets/products/B0066968/gallery_3.jpg",
+          "assets/products/B0066968/gallery_4.jpg",
+          "assets/products/B0066968/gallery_5.jpg",
+          "assets/products/B0066968/gallery_6.jpg",
+          "assets/products/B0066968/gallery_7.jpg",
+          "assets/products/B0066968/gallery_8.jpg"
+        ],
+        "audio": {
+          "src": "assets/audio/B0066968.mp3",
+          "transcript": "Компактный линейный фитосветильник мощностью 10 Вт с полным спектром для освещения растений на разных этапах развития. Свет сочетает необходимые растениям участки спектра и выглядит мягче, чем яркое фиолетовое свечение. Тонкий корпус Slim помогает удобно организовать досветку на подоконнике, полке или стеллаже.",
+          "durationSec": 22
+        },
+        "light": {
+          "off": "assets/products/B0066968/light_off.jpg",
+          "on": "assets/products/B0066968/light_on.jpg",
+          "kind": "photo"
+        }
+      },
+      "purchase": {
+        "showPackage": false,
+        "price": null,
+        "stock": null,
+        "shelfLocation": null
+      },
+      "group": "luminaires",
+      "shape": "linear",
+      "shortName": "Т5 Slim полный · 10 Вт",
+      "summary": "Компактный тонкий корпус 53 см с мягким полным спектром для подоконников и полок.",
+      "chips": [
+        "10 Вт",
+        "53 см",
+        "Полный спектр"
+      ],
+      "reviews": [
+        {
+          "id": "b0066968-v1",
+          "kind": "video",
+          "date": "2026-11-21",
+          "title": "Мягкий свет без раздражения глаз",
+          "quote": "Замечательная фитолампа. Она светит приятным мягким светом, который создаёт уют в доме. Кроме того, я приобрела к ней таймер. Лампа имеет нежно-розовый оттенок, но на самом деле её свет почти белый, поэтому он не режет глаза.",
+          "src": "assets/reviews/B0066968/video_1.mp4",
+          "poster": "assets/reviews/B0066968/video_1.jpg"
+        },
+        {
+          "id": "b0066968-v3",
+          "kind": "video",
+          "date": "2025-12-23",
+          "title": "Новые листья у фикуса",
+          "quote": "Прекрасная лампа! У меня умирал фикус, ему было очень мало света, вот и взяла ему лампу в помощь — оцените сколько новых листочков и сколько малышей на нём! А ещё мне нравится розоватый оттенок лампы, очень уютно.",
+          "src": "assets/reviews/B0066968/video_3.mp4",
+          "poster": "assets/reviews/B0066968/video_3.jpg"
+        }
+      ]
+    },
+    {
+      "id": "fito-40w-aled-ral",
+      "sku": "FITO-40W-ALED-RaL",
+      "skuAsProvided": "FITO-40W-ALED-RaL",
+      "kind": "grow_light",
+      "status": "ready",
+      "name": "Светильник на прищепке с 4 плафонами 40 Вт",
+      "article": "Б0068288",
+      "attributes": {
+        "powerW": 40,
+        "photonFluxUmolS": 24,
+        "photonFluxMethod": "расчётные данные производителя",
+        "spectrum": "Полный спектр",
+        "colorTemperatureK": 3500,
+        "ra": "90",
+        "ip": "IP20",
+        "mounting": "Прищепка",
+        "voltageV": {
+          "min": 100,
+          "max": 240
+        },
+        "ledCount": 48
+      },
+      "media": {
+        "product": "assets/products/B0068288/product.jpg",
+        "gallery": [
+          "assets/products/B0068288/gallery_1.jpg",
+          "assets/products/B0068288/gallery_2.jpg",
+          "assets/products/B0068288/gallery_3.jpg",
+          "assets/products/B0068288/gallery_4.jpg",
+          "assets/products/B0068288/gallery_5.jpg",
+          "assets/products/B0068288/gallery_6.jpg",
+          "assets/products/B0068288/gallery_7.jpg",
+          "assets/products/B0068288/gallery_8.jpg",
+          "assets/products/B0068288/gallery_9.jpg"
+        ],
+        "audio": {
+          "src": "assets/audio/B0068288.mp3",
+          "transcript": "FITO-40W-ALED-RaL — полноспектральный фитосветильник мощностью 40 Вт для рассады и зелени. Четыре гибких световых плафона можно направлять независимо друг от друга, подстраивая подсветку под расположение растений. Крепление-прищепка позволяет быстро установить прибор, а гибкие элементы — выбрать удобное положение светильника.",
+          "durationSec": 23
+        },
+        "package": "assets/products/B0068288/package.jpg"
+      },
+      "purchase": {
+        "showPackage": true,
+        "price": null,
+        "stock": null,
+        "shelfLocation": null
+      },
+      "group": "luminaires",
+      "shape": "clip",
+      "shortName": "На прищепке · 40 Вт",
+      "summary": "Крепление-прищепка и 4 независимых гибких плафона с полным спектром.",
+      "chips": [
+        "40 Вт",
+        "Прищепка",
+        "4 плафона"
+      ],
+      "reviews": [
+        {
+          "id": "b0068288-v1",
+          "kind": "video",
+          "date": "2026-02-01",
+          "title": "Свет не раздражает глаза",
+          "quote": "Беру 3-ю лампу. Идёт с адаптером. Свет не раздражает глаз.",
+          "src": "assets/reviews/B0068288/video_1.mp4",
+          "poster": "assets/reviews/B0068288/video_1.jpg"
+        },
+        {
+          "id": "b0068288-t2",
+          "kind": "text",
+          "date": "2026-11-17",
+          "title": "Год работы без нареканий",
+          "quote": "Год прошёл, лампа работает. Пока без нареканий."
+        }
+      ]
+    },
+    {
+      "id": "fito-80w-ra90-led-y",
+      "sku": "FITO-80W-Ra90-LED-Y",
+      "skuAsProvided": "FITO-80W-Ra90-LED-Y",
+      "kind": "grow_light",
+      "status": "ready",
+      "name": "Фитопрожектор IP65 полного спектра 80 Вт",
+      "article": "Б0057284",
+      "attributes": {
+        "powerW": 80,
+        "photonFluxUmolS": 120,
+        "photonFluxMethod": "расчётные данные производителя",
+        "spectrum": "Полный спектр",
+        "colorTemperatureK": 5000,
+        "ra": ">90",
+        "ip": "IP65",
+        "dimensionsMm": "250×145×24",
+        "voltageV": {
+          "min": 220,
+          "max": 240
+        },
+        "warrantyYears": 2,
+        "ledCount": 84
+      },
+      "media": {
+        "product": "assets/products/B0057284/product.jpg",
+        "gallery": [
+          "assets/products/B0057284/gallery_1.jpg",
+          "assets/products/B0057284/gallery_2.jpg",
+          "assets/products/B0057284/gallery_3.jpg",
+          "assets/products/B0057284/gallery_4.jpg",
+          "assets/products/B0057284/gallery_5.jpg",
+          "assets/products/B0057284/gallery_6.jpg"
+        ],
+        "audio": {
+          "src": "assets/audio/B0057284.mp3",
+          "transcript": "Светодиодный фитопрожектор мощностью 80 Вт создаёт полный спектр с преобладанием красной области, необходимый растениям для фотосинтеза и развития. Фотонный поток — 120 мкмоль/с. Степень защиты IP65 позволяет использовать светильник в условиях повышенной влажности и запылённости. Подходит для выращивания рассады и досветки растений.",
+          "durationSec": 25
+        },
+        "light": {
+          "off": "assets/products/B0057284/light_off.jpg",
+          "on": "assets/products/B0057284/light_on.jpg",
+          "kind": "photo"
+        }
+      },
+      "purchase": {
+        "showPackage": false,
+        "price": null,
+        "stock": null,
+        "shelfLocation": null
+      },
+      "group": "luminaires",
+      "shape": "flood",
+      "shortName": "Прожектор IP65 · 80 Вт",
+      "summary": "Мощный влагозащищённый фитопрожектор (120 мкмоль/с) со скобой для крепления.",
+      "chips": [
+        "80 Вт",
+        "120 мкмоль/с",
+        "IP65"
+      ],
+      "reviews": [
+        {
+          "id": "b0057284-v1",
+          "kind": "video",
+          "date": "2026-09-06",
+          "title": "Яркий свет и механический таймер",
+          "quote": "Работает полностью, свет не противный хоть и яркий. К нему купила механический таймер. Растениям вроде нравится. Греется. Мне понравился.",
+          "src": "assets/reviews/B0057284/video_1.mp4",
+          "poster": "assets/reviews/B0057284/video_1.jpg"
+        },
+        {
+          "id": "b0057284-t1",
+          "kind": "text",
+          "date": "2026-08-27",
+          "title": "Удобно подвешивать над цветами",
+          "quote": "Отличные прожекторы. Взяла сразу 2. Лёгкие, удобно подвешивать, шнур достаточной длины. То что нужно для цветов осенью и зимой."
+        },
+        {
+          "id": "b0057284-t2",
+          "kind": "text",
+          "date": "2026-06-17",
+          "title": "Подсветка для роста адениумов",
+          "quote": "Адениумы оценили лампу, растут как на дрожжах. Греется умеренно, как и все лампы для растений."
+        }
+      ]
+    },
+    {
+      "id": "fito-strip-light-ra90-27w-3m-12v-ip65",
+      "sku": "FITO-Strip Light-Ra90-27W-3m-12V-IP65",
+      "skuAsProvided": "FITO-Strip Light-Rа90-27W-3m-12V-IP65",
+      "kind": "grow_light",
+      "status": "ready",
+      "name": "Фитолента полного спектра 3 м (IP65)",
+      "article": "Б0064597",
+      "attributes": {
+        "powerW": 27,
+        "photonFluxUmolS": 30.9,
+        "photonFluxMethod": "расчётные данные производителя",
+        "spectrum": "Полный спектр",
+        "colorTemperatureK": 4000,
+        "ra": "90",
+        "ip": "IP65",
+        "lengthM": 3,
+        "voltageV": {
+          "min": 220,
+          "max": 240
+        },
+        "warrantyYears": 2,
+        "ledCount": 180
+      },
+      "media": {
+        "product": "assets/products/B0064597/product.jpg",
+        "gallery": [
+          "assets/products/B0064597/gallery_1.jpg",
+          "assets/products/B0064597/gallery_2.jpg",
+          "assets/products/B0064597/gallery_3.jpg",
+          "assets/products/B0064597/gallery_4.jpg",
+          "assets/products/B0064597/gallery_5.jpg",
+          "assets/products/B0064597/gallery_6.jpg",
+          "assets/products/B0064597/gallery_7.jpg"
+        ],
+        "audio": {
+          "src": "assets/audio/B0064597.mp3",
+          "transcript": "Полноспектральная фитолента длиной 3 метра мощностью 27 Вт. Сочетание белых светодиодов разной цветовой температуры и красных диодов формирует мягкое светло-розовое свечение, комфортное для глаз. Лента работает от адаптера 12 В, имеет защиту IP65 и крепится на гладкую поверхность с помощью двустороннего скотча из комплекта. Подходит для домашней досветки и теплиц.",
+          "durationSec": 27
+        }
+      },
+      "purchase": {
+        "showPackage": false,
+        "price": null,
+        "stock": null,
+        "shelfLocation": null
+      },
+      "group": "luminaires",
+      "shape": "strip",
+      "shortName": "Фитолента 3 м · IP65",
+      "summary": "3 метра с адаптером 12 В и двусторонним скотчем, защита от влаги IP65.",
+      "chips": [
+        "27 Вт",
+        "3 м",
+        "IP65"
+      ],
+      "reviews": [
+        {
+          "id": "b0064597-t1",
+          "kind": "text",
+          "date": "2026-05-12",
+          "title": "Свет не бьёт по глазам",
+          "quote": "Светит хорошо, по глазам не бьёт, растения не вянут."
+        },
+        {
+          "id": "b0064597-t2",
+          "kind": "text",
+          "date": "2026-11-03",
+          "title": "Подсветка растений на шкафу",
+          "quote": "Поскольку я столкнулась с вопросом, куда размещать растения, решила горшки поставить на шкаф. Встал вопрос: как освещать? Благодаря этой светодиодной ленте вопрос решили быстро. Клеится без проблем."
+        },
+        {
+          "id": "b0064597-t3",
+          "kind": "text",
+          "date": "2026-04-03",
+          "title": "Цветы в комнате с северными окнами",
+          "quote": "Растениям очень понравилось, я даже не ожидала, что цветы так отреагируют. У нас окна с северной стороны, и я рада, что мои цветы теперь не страдают. Они стали шикарные."
+        }
+      ]
+    },
+    {
+      "id": "fito-strip-light-rb-45w-5m-12v-ip65",
+      "sku": "FITO-Strip Light-RB-45W-5m-12V-IP65",
+      "skuAsProvided": "FITO-Strip Light-RB-45W-5m-12V-IP65",
+      "kind": "grow_light",
+      "status": "ready",
+      "name": "Фитолента красно-синяя 5 м (IP65)",
+      "article": "Б0064596",
+      "attributes": {
+        "powerW": 45,
+        "photonFluxUmolS": 51.5,
+        "photonFluxMethod": "расчётные данные производителя",
+        "spectrum": "Красно-синий",
+        "colorTemperatureK": 1300,
+        "ip": "IP65",
+        "lengthM": 5,
+        "voltageV": {
+          "min": 220,
+          "max": 230
+        },
+        "warrantyYears": 2,
+        "ledCount": 300
+      },
+      "media": {
+        "product": "assets/products/B0064596/product.jpg",
+        "gallery": [
+          "assets/products/B0064596/gallery_1.jpg",
+          "assets/products/B0064596/gallery_2.jpg",
+          "assets/products/B0064596/gallery_3.jpg"
+        ],
+        "audio": {
+          "src": "assets/audio/B0064596.mp3",
+          "transcript": "Пятиметровая светодиодная фитолента мощностью 45 Вт излучает свет красно-синего спектра, востребованный для дополнительного освещения растений. Питание подаётся от адаптера 12 В, степень защиты IP65 помогает защитить ленту от пыли и влаги. Длина позволяет организовать подсветку протяжённой зоны — например, стеллажа с рассадой или нескольких рядов растений.",
+          "durationSec": 26
+        },
+        "light": {
+          "off": "assets/products/B0064596/light_off.jpg",
+          "on": "assets/products/B0064596/light_on.jpg",
+          "kind": "photo"
+        }
+      },
+      "purchase": {
+        "showPackage": false,
+        "price": null,
+        "stock": null,
+        "shelfLocation": null
+      },
+      "group": "luminaires",
+      "shape": "strip",
+      "shortName": "Фитолента 5 м · IP65",
+      "summary": "Пятиметровая влагозащищённая лента красно-синего спектра с адаптером 12 В.",
+      "chips": [
+        "45 Вт",
+        "5 м",
+        "IP65"
+      ],
+      "reviews": [
+        {
+          "id": "b0064596-t1",
+          "kind": "text",
+          "date": "2026-12-06",
+          "title": "Розовое свечение в темноте",
+          "quote": "Лента понравилась. Яркость без дневного и комнатного света отличная. Цвет только розовый."
+        },
+        {
+          "id": "b0064596-t2",
+          "kind": "text",
+          "date": "2026-10-03",
+          "title": "Крепление на клеевую основу",
+          "quote": "Всё работает отлично, легко крепится на клеевую основу, яркость тоже на высоте."
+        },
+        {
+          "id": "b0064596-t3",
+          "kind": "text",
+          "date": "2026-02-27",
+          "title": "Домашняя мини-оранжерея для орхидей",
+          "quote": "Отличная лента — полностью соответствует описанию: рассчитана на 12 В, есть защитное покрытие от пыли и влаги. Для монтажа использовал алюминиевый профиль, для подключения докупил коннекторы, кабель и блок питания. В итоге получилась домашняя мини-оранжерея — супруга и её орхидеи довольны."
+        }
+      ]
+    },
+    {
+      "id": "fito-20w-ra90-e27",
+      "sku": "FITO-20W-Ra90-E27",
+      "skuAsProvided": "FITO-20W-Ra90-E27",
+      "kind": "grow_light",
+      "status": "ready",
+      "name": "Фитолампа E27 полного спектра 20 Вт",
+      "article": "Б0069711",
+      "attributes": {
+        "powerW": 20,
+        "base": "E27",
+        "photonFluxUmolS": 36,
+        "photonFluxMethod": "расчётные данные производителя",
+        "spectrum": "Полный спектр",
+        "lightColor": "Кремовое свечение",
+        "colorTemperatureK": 4500,
+        "ra": "80–89",
+        "ip": "IP20",
+        "voltageV": {
+          "min": 220,
+          "max": 240
+        },
+        "warrantyYears": 2,
+        "ledCount": 16
+      },
+      "media": {
+        "product": "assets/products/B0069711/product.jpg",
+        "gallery": [
+          "assets/products/B0069711/gallery_1.jpg",
+          "assets/products/B0069711/gallery_2.jpg"
+        ],
+        "audio": {
+          "src": "assets/audio/B0069711.mp3",
+          "transcript": "Светодиодная фитолампа мощностью 20 Вт с цоколем E27 устанавливается в стандартный патрон. Полный спектр сочетает красную и синюю составляющие, необходимые для фотосинтеза, роста, цветения и формирования плодов. Кремовое свечение выглядит комфортно в жилом помещении и не создаёт выраженного фиолетового оттенка. Подходит для досветки комнатных растений и рассады.",
+          "durationSec": 27
+        }
+      },
+      "purchase": {
+        "showPackage": false,
+        "price": null,
+        "stock": null,
+        "shelfLocation": null
+      },
+      "group": "lamps_e27",
+      "shape": "bulb",
+      "shortName": "Лампа E27 · 20 Вт",
+      "summary": "Стандартный цоколь E27, полный спектр с комфортным кремовым свечением.",
+      "chips": [
+        "20 Вт",
+        "E27",
+        "Полный спектр"
+      ],
+      "reviews": [
+        {
+          "id": "b0069711-t1",
+          "kind": "text",
+          "date": "2026-08-06",
+          "title": "Тёплый свет на фитостене",
+          "quote": "Заказываю уже третью, пока что устраивает. Свечение тёплое, немного жёлто-красное. Использую такие для досветки на фитостене и полочках с цветами. Цветы «загорают» и растут хорошо, значит эффект есть."
+        },
+        {
+          "id": "b0069711-t2",
+          "kind": "text",
+          "date": "2026-02-05",
+          "title": "Три лампы в одном торшере",
+          "quote": "Установил три штуки в обычный трёхрожковый торшер с направленными плафонами. Свет фокусируется точно на растения, они отзываются прекрасно. При этом освещение в комнате остаётся мягким и приятным, не розовым и не раздражающим."
+        },
+        {
+          "id": "b0069711-t3",
+          "kind": "text",
+          "date": "2026-01-13",
+          "title": "Орхидеи и цикламен через месяц",
+          "quote": "За месяц использования растения тронулись в рост. Орхидеи все пустили корни от счастья, цикламен впервые зимой не мельчает листьями и не вытягивает их к свету. Прям супер."
+        }
+      ],
+      "relatedProductIds": [
+        "fito-holder-e27-3-m"
+      ]
+    },
+    {
+      "id": "fito-25w-rb-e27",
+      "sku": "FITO-25W-RB-E27",
+      "skuAsProvided": "FITO-25W-RB-E27",
+      "kind": "grow_light",
+      "status": "ready",
+      "name": "Фитолампа E27 красно-синяя 25 Вт",
+      "article": "Б0069712",
+      "attributes": {
+        "powerW": 25,
+        "base": "E27",
+        "photonFluxUmolS": 45,
+        "photonFluxMethod": "расчётные данные производителя",
+        "spectrum": "Красно-синий",
+        "colorTemperatureK": 1300,
+        "ip": "IP20",
+        "voltageV": {
+          "min": 220,
+          "max": 240
+        },
+        "warrantyYears": 2,
+        "ledCount": 21
+      },
+      "media": {
+        "product": "assets/products/B0069712/product.jpg",
+        "gallery": [
+          "assets/products/B0069712/gallery_1.jpg",
+          "assets/products/B0069712/gallery_2.jpg"
+        ],
+        "audio": {
+          "src": "assets/audio/B0069712.mp3",
+          "transcript": "Фитолампа мощностью 25 Вт с цоколем E27 излучает красно-синий свет, поддерживающий фотосинтез и развитие растений. Благодаря стандартному цоколю лампу можно установить в большинство бытовых светильников с патроном E27. Это простой способ организовать дополнительное освещение рассады, зелени и комнатных растений.",
+          "durationSec": 23
+        }
+      },
+      "purchase": {
+        "showPackage": false,
+        "price": null,
+        "stock": null,
+        "shelfLocation": null
+      },
+      "group": "lamps_e27",
+      "shape": "bulb",
+      "shortName": "Лампа E27 · 25 Вт RB",
+      "summary": "Классический красно-синий спектр в стандартном цоколе E27.",
+      "chips": [
+        "25 Вт",
+        "E27",
+        "Красно-синий"
+      ],
+      "reviews": [
+        {
+          "id": "b0069712-v1",
+          "kind": "video",
+          "date": "2026-02-14",
+          "title": "Первые дни с рассадой петунии",
+          "quote": "Пришла моя фитолампа, работает уже три дня! Посадила рассаду петунии, прочитала что для рассады такая нужна. Вот жду первые всходы. [...]",
+          "src": "assets/reviews/B0069712/video_1.mp4",
+          "poster": "assets/reviews/B0069712/video_1.jpg"
+        },
+        {
+          "id": "b0069712-t2",
+          "kind": "text",
+          "date": "2026-03-15",
+          "title": "Подходит к обычной настольной лампе",
+          "quote": "Нормальная фитолампа. Свет не яркий, площадь освещения небольшая, поэтому можно использовать для небольшого количества посевов. Удобно, что подходит для обычной настольной лампы."
+        },
+        {
+          "id": "b0069712-t3",
+          "kind": "text",
+          "date": "2026-02-17",
+          "title": "Цветы лучше переживают зиму",
+          "quote": "Лампой пользовалась такой, хватило на три года. Заказала ещё! Цветочки мои с лампой лучше переживают зиму! Рекомендую!"
+        }
+      ],
+      "relatedProductIds": [
+        "fito-holder-e27-3-m"
+      ]
+    },
+    {
+      "id": "fito-4x10w-line-ra90-timer",
+      "sku": "FITO-4x10W-LINE-Ra90+timer",
+      "skuAsProvided": "FITO-4х10W-LINE-Ra90+timer",
+      "kind": "grow_light",
+      "status": "ready",
+      "name": "Комплект 4×10 Вт с таймером 9/12/15 ч",
+      "article": "Б0072853",
+      "attributes": {
+        "powerW": 40,
+        "photonFluxUmolS": 72,
+        "photonFluxMethod": "расчётные данные производителя",
+        "spectrum": "Полный спектр",
+        "colorTemperatureK": 4000,
+        "ra": "90",
+        "timer": "9 / 12 / 15 ч",
+        "ip": "IP20",
+        "voltageV": {
+          "min": 220,
+          "max": 240
+        },
+        "warrantyYears": 2,
+        "ledCount": 128
+      },
+      "media": {
+        "product": "assets/products/B0072853/product.jpg",
+        "gallery": [
+          "assets/products/B0072853/gallery_1.jpg",
+          "assets/products/B0072853/gallery_2.jpg",
+          "assets/products/B0072853/gallery_3.jpg",
+          "assets/products/B0072853/gallery_4.jpg",
+          "assets/products/B0072853/gallery_5.jpg",
+          "assets/products/B0072853/gallery_6.jpg"
+        ],
+        "audio": {
+          "src": "assets/audio/B0072853.mp3",
+          "transcript": "Комплект включает четыре линейных фитосветильника GREEN LINE мощностью по 10 Вт — суммарно 40 Вт. Светильники формируют полный спектр и помогают организовать досветку растений на подоконнике, стеллаже или в теплице. В комплект входит таймер: можно выбрать продолжительность работы 9, 12 или 15 часов, чтобы автоматизировать ежедневный режим освещения.",
+          "durationSec": 25
+        },
+        "light": {
+          "off": "assets/products/B0072853/light_off.jpg",
+          "on": "assets/products/B0072853/light_on.jpg",
+          "kind": "photo"
+        }
+      },
+      "purchase": {
+        "showPackage": false,
+        "price": null,
+        "stock": null,
+        "shelfLocation": null
+      },
+      "group": "luminaires",
+      "shape": "kit",
+      "shortName": "Комплект 4×10 Вт + таймер",
+      "summary": "Четыре линейных светильника полного спектра и таймер на 9, 12 или 15 часов.",
+      "chips": [
+        "4×10 Вт",
+        "Таймер",
+        "Полный спектр"
+      ],
+      "reviews": [],
+      "reviewsStatus": "none"
+    },
+    {
+      "id": "fito-24w-rb-e27-fold",
+      "sku": "FITO-24W-RB-E27-FOLD",
+      "skuAsProvided": "FITO-24W-RB-E27-FOLD",
+      "kind": "grow_light",
+      "status": "ready",
+      "name": "3-лепестковая фитолампа 24 Вт E27",
+      "article": "Б0061428",
+      "attributes": {
+        "powerW": 24,
+        "base": "E27",
+        "photonFluxUmolS": 43.2,
+        "photonFluxMethod": "расчётные данные производителя",
+        "spectrum": "Красно-синий",
+        "panelCount": 3,
+        "panelRotationMaxDeg": 180,
+        "warrantyYears": 2
+      },
+      "media": {
+        "product": "assets/products/B0061428/product.jpg",
+        "gallery": [
+          "assets/products/B0061428/gallery_1.jpg",
+          "assets/products/B0061428/gallery_2.jpg",
+          "assets/products/B0061428/gallery_3.jpg",
+          "assets/products/B0061428/gallery_4.jpg",
+          "assets/products/B0061428/gallery_5.jpg",
+          "assets/products/B0061428/gallery_6.jpg",
+          "assets/products/B0061428/gallery_7.jpg",
+          "assets/products/B0061428/gallery_8.jpg",
+          "assets/products/B0061428/gallery_9.jpg"
+        ],
+        "audio": {
+          "src": "assets/audio/B0061428.mp3",
+          "transcript": "Складная фитолампа мощностью 24 Вт с цоколем E27 и тремя поворотными лепестками. Красно-синий спектр предназначен для досветки растений, а подвижные панели позволяют менять направление света и освещать площадь до 1,5 м². Лепестки поворачиваются на 180 градусов, поэтому светильник легко настроить под форму и расположение рассады.",
+          "durationSec": 25
+        },
+        "light": {
+          "off": "assets/products/B0061428/light_off.jpg",
+          "on": "assets/products/B0061428/light_on.jpg",
+          "kind": "photo"
+        }
+      },
+      "purchase": {
+        "showPackage": false,
+        "price": null,
+        "stock": null,
+        "shelfLocation": null
+      },
+      "group": "lamps_e27",
+      "shape": "fold",
+      "shortName": "3-лепестковая · 24 Вт",
+      "summary": "Складная лампа с тремя поворотными лепестками до 180° и красно-синим спектром.",
+      "chips": [
+        "24 Вт",
+        "E27",
+        "3 лепестка"
+      ],
+      "reviews": [
+        {
+          "id": "b0061428-t1",
+          "kind": "text",
+          "date": "2026-11-01",
+          "title": "Розовый свет для домашних перчиков",
+          "quote": "Хорошая лампа. Брал для выращивания домашних перчиков. Свет розовый, есть такая же, но свет кремовый, буду смотреть какая лучше."
+        },
+        {
+          "id": "b0061428-t2",
+          "kind": "text",
+          "date": "2026-09-17",
+          "title": "Лепестки открываются под разными углами",
+          "quote": "Лампа светит, лепестки можно открывать под разными углами, надеюсь цветам в осенне-зимний период будет комфортно."
+        },
+        {
+          "id": "b0061428-t3",
+          "kind": "text",
+          "date": "2026-11-04",
+          "title": "Фиалки начинают цвести под лампой",
+          "quote": "Хорошая лампа, достаточно яркая. Цветы приобрели более насыщенный цвет листвы, а фиалки начинают цвести."
+        }
+      ],
+      "relatedProductIds": [
+        "fito-holder-e27-3-m"
+      ]
+    },
+    {
+      "id": "B0061430",
+      "sku": "FITO-36W-Ra90-E27-FOLD",
+      "skuAsProvided": "FITO-36W-Rа90-E27-FOLD",
+      "kind": "grow_light",
+      "status": "pilot_ready",
+      "name": "Лепестковая фитолампа ЭРА 36 Вт",
+      "article": "Б0061430",
+      "attributes": {
+        "powerW": 36,
+        "base": "E27",
+        "photonFluxUmolS": 54,
+        "photonFluxMethod": "расчётные данные производителя",
+        "spectrum": "Полный спектр",
+        "lightColor": "Кремовое свечение",
+        "colorTemperatureK": 3800,
+        "ra": "90–100",
+        "panelCount": 4,
+        "panelRotationMaxDeg": 180,
+        "ledsPerPanel": 40,
+        "lifetimeHoursRated": 30000,
+        "warrantyYears": 2,
+        "voltageV": {
+          "min": 220,
+          "max": 240
+        },
+        "ip": "IP20",
+        "dimmable": false,
+        "bodyColor": "Белый",
+        "dimensionsMm": null,
+        "recommendedDistanceCm": null,
+        "coverageM2": null,
+        "netWeightG": null
+      },
+      "media": {
+        "product": "assets/products/B0061430/originals/open_front.webp",
+        "package": "assets/products/B0061430/package.webp",
+        "light": {
+          "off": "assets/products/B0061430/light_off.webp",
+          "on": "assets/products/B0061430/light_on.webp",
+          "kind": "illustration"
+        },
+        "construction": [
+          {
+            "id": "folded",
+            "label": "Сложена",
+            "image": "assets/products/B0061430/folded.webp",
+            "original": "assets/products/B0061430/originals/folded_front.webp"
+          },
+          {
+            "id": "half_open",
+            "label": "Под углом",
+            "image": "assets/products/B0061430/half_open.webp",
+            "original": "assets/products/B0061430/originals/half_open_off.webp"
+          },
+          {
+            "id": "open",
+            "label": "Раскрыта",
+            "image": "assets/products/B0061430/open.webp",
+            "original": "assets/products/B0061430/originals/open_front.webp"
+          }
+        ],
+        "installation": "assets/products/B0061430/installation.webp",
+        "gallery": [
+          "assets/products/B0061430/originals/open_front.webp",
+          "assets/products/B0061430/originals/open_bottom.webp",
+          "assets/products/B0061430/originals/folded_front.webp",
+          "assets/products/B0061430/originals/folded_side.webp",
+          "assets/products/B0061430/originals/half_open_off.webp",
+          "assets/products/B0061430/originals/half_open_on.webp",
+          "assets/products/B0061430/originals/open_on.webp",
+          "assets/products/B0061430/originals/open_off.webp"
+        ],
+        "audio": {
+          "src": "assets/audio/B0061430.mp3",
+          "transcript": "Полноспектральная фитолампа мощностью 36 Вт с цоколем E27 и четырьмя поворотными лепестками. Конструкция помогает распределить свет по площади до 2 м² и направить его на нужные растения. Лепестки регулируются, поэтому можно менять конфигурацию освещения по мере роста рассады. Мягкое бледно-розовое свечение подходит для длительной досветки.",
+          "durationSec": 25
+        }
+      },
+      "purchase": {
+        "showPackage": true,
+        "price": null,
+        "stock": null,
+        "shelfLocation": null
+      },
+      "shortName": "Лепестковая · 36 Вт",
+      "gtin": "05063079089760",
+      "relatedProductIds": [
+        "fito-holder-e27-3-m"
+      ],
+      "group": "lamps_e27",
+      "shape": "fold",
+      "summary": "4 независимо поворотных лепестка до 180°, цоколь E27, полный спектр (кремовое свечение 3800 К).",
+      "chips": [
+        "36 Вт",
+        "E27",
+        "3800 К"
+      ],
+      "reviews": [
+        {
+          "id": "b0061430-v1",
+          "kind": "video",
+          "date": "2026-09-16",
+          "title": "Приятный свет без розового оттенка",
+          "quote": "Всё пока радует. По отзывам боялась, что будет моргать и розовый свет, но ни первого, ни второго нет. Приятный для глаз свет, даже немного холодней, чем от линеек (тоже ЭРА на 24 Вт).",
+          "src": "assets/reviews/B0061430/video_1.mp4",
+          "poster": "assets/reviews/B0061430/video_1.jpg"
+        },
+        {
+          "id": "b0061430-v2",
+          "kind": "video",
+          "date": "2026-07-30",
+          "title": "Площадь света регулируется лепестками",
+          "quote": "[...] Белый свет совершенно не раздражает глаза! Учитывая, что стоит она в жилом помещении, это очень хорошо! Большая площадь освещения! Площадь регулируется за счёт раскрытия лопастей и высоты подвешивания. [...]",
+          "src": "assets/reviews/B0061430/video_2.mp4",
+          "poster": "assets/reviews/B0061430/video_2.jpg"
+        },
+        {
+          "id": "b0061430-t1",
+          "kind": "text",
+          "date": "2026-11-29",
+          "title": "Лепестки помогают направить свет",
+          "quote": "Фитолампа хорошая, очень яркая. Лепестки можно подворачивать, чтобы не бил свет в глаза, а цветам в углу комнаты света хватает."
+        },
+        {
+          "id": "b0061430-t2",
+          "kind": "text",
+          "date": "2026-11-19",
+          "title": "Зимняя подсветка и укоренение цветов",
+          "quote": "Дополняю отзыв после использования. Растения очень хорошо отреагировали на данную лампу. Брала просто для зимы, чтобы сохранить цветы до лета, но они стали расти, а те, что были на укоренении, быстро нарастили корни. Лампа подключена к таймеру, светит днём 12 часов."
+        }
+      ]
+    },
+    {
+      "id": "fito-65w-pfr-e27-gr",
+      "sku": "FITO-65W-PFR-E27-GR",
+      "skuAsProvided": "ФИТО-65W-PFR-E27-GR",
+      "kind": "grow_light",
+      "status": "ready",
+      "name": "5-лепестковая фитолампа 65 Вт E27",
+      "article": "Б0069715",
+      "attributes": {
+        "powerW": 65,
+        "base": "E27",
+        "photonFluxUmolS": 117,
+        "photonFluxMethod": "расчётные данные производителя",
+        "spectrum": "Полный спектр",
+        "colorTemperatureK": 4100,
+        "panelCount": 5,
+        "ip": "IP20",
+        "voltageV": {
+          "min": 220,
+          "max": 240
+        },
+        "warrantyYears": 2
+      },
+      "media": {
+        "product": "assets/products/B0069715/product.jpg",
+        "gallery": [
+          "assets/products/B0069715/gallery_1.jpg",
+          "assets/products/B0069715/gallery_2.jpg",
+          "assets/products/B0069715/gallery_3.jpg",
+          "assets/products/B0069715/gallery_4.jpg"
+        ],
+        "audio": {
+          "src": "assets/audio/B0069715.mp3",
+          "transcript": "Пятилепестковая фитолампа GREEN LINE мощностью 65 Вт с цоколем E27. Центральный источник света дополнен четырьмя боковыми лепестками, угол наклона которых можно регулировать. Такая конструкция помогает охватить большую площадь и настроить интенсивность освещения с учётом высоты и вида растений. Полный спектр подходит для поддержки фотосинтеза, роста, цветения и плодоношения.",
+          "durationSec": 27
+        }
+      },
+      "purchase": {
+        "showPackage": false,
+        "price": null,
+        "stock": null,
+        "shelfLocation": null
+      },
+      "group": "lamps_e27",
+      "shape": "fold",
+      "shortName": "5-лепестковая · 65 Вт",
+      "summary": "Центральный модуль и 4 регулируемых лепестка, цоколь E27, полный спектр (117 мкмоль/с).",
+      "chips": [
+        "65 Вт",
+        "E27",
+        "5 лепестков"
+      ],
+      "reviews": [
+        {
+          "id": "b0069715-v1",
+          "kind": "video",
+          "date": "2026-08-03",
+          "title": "Яркий свет на северном окне",
+          "quote": "Лампа очень ярко светит, нет мерцания, глаза не раздражает, это очень важно. Понравилось, что лопасти поднимаются по бокам, можно дополнительно подсвечивать крупномеры. Каллизия начала выпускать розовые листочки, адешки не вытягиваются, все растения начали набирать зелёную массу.",
+          "src": "assets/reviews/B0069715/video_1.mp4",
+          "poster": "assets/reviews/B0069715/video_1.jpg"
+        },
+        {
+          "id": "b0069715-v2",
+          "kind": "video",
+          "date": "2026-08-04",
+          "title": "Лопасти подсвечивают верхушки огурцов",
+          "quote": "Это просто супер, рекомендую: даже верхушки огурцов получают свет, если поднять лопасти.",
+          "src": "assets/reviews/B0069715/video_2.mp4",
+          "poster": "assets/reviews/B0069715/video_2.jpg"
+        },
+        {
+          "id": "b0069715-v3",
+          "kind": "video",
+          "date": "2026-04-18",
+          "title": "Огурцы созрели зимой дома",
+          "quote": "Отличная лампа. Огурцы собрала зимой с кустов. Ничего не вытянулось, цвели, зрели, всходили под этой лампой.",
+          "src": "assets/reviews/B0069715/video_3.mp4",
+          "poster": "assets/reviews/B0069715/video_3.jpg"
+        }
+      ]
+    },
+    {
+      "id": "fito-holder-cap-light",
+      "sku": "FITO-Holder-CAP-light",
+      "skuAsProvided": "FITO-Holder-CAP-light",
+      "kind": "accessory",
+      "status": "ready",
+      "name": "Керамический подвес E27 (3 м)",
+      "article": "Б0064259",
+      "attributes": {
+        "base": "E27 (керамический)",
+        "cableLengthM": 3,
+        "ratedLoadW": 400,
+        "ip": "IP20",
+        "warrantyYears": 2,
+        "features": [
+          "Вилка",
+          "Выключатель на проводе",
+          "Керамический патрон"
+        ]
+      },
+      "media": {
+        "product": "assets/products/B0064259/product.jpg",
+        "gallery": [
+          "assets/products/B0064259/gallery_1.jpg",
+          "assets/products/B0064259/gallery_2.jpg",
+          "assets/products/B0064259/gallery_3.jpg",
+          "assets/products/B0064259/gallery_4.jpg",
+          "assets/products/B0064259/gallery_5.jpg",
+          "assets/products/B0064259/gallery_6.jpg",
+          "assets/products/B0064259/gallery_7.jpg",
+          "assets/products/B0064259/gallery_8.jpg"
+        ],
+        "audio": {
+          "src": "assets/audio/B0064259.mp3",
+          "transcript": "Керамический светильник с патроном E27 и трёхметровым кабелем предназначен для подключения инфракрасных ламп и фитоламп. Керамическое основание рассчитано на нагрев, максимальная мощность подключаемой лампы — до 400 Вт. Светильник можно использовать для локального обогрева животных и растений в хозяйствах, птичниках и теплицах. В комплект входят кабель с вилкой и выключателем.",
+          "durationSec": 26
+        },
+        "package": "assets/products/B0064259/package.jpg"
+      },
+      "purchase": {
+        "showPackage": true,
+        "price": null,
+        "stock": null,
+        "shelfLocation": null
+      },
+      "group": "cables",
+      "shape": "acc",
+      "shortName": "Керамический E27 · 3 м",
+      "summary": "Термостойкий керамический патрон E27 до 400 Вт с кабелем 3 м, вилкой и выключателем.",
+      "chips": [
+        "Керамика E27",
+        "3 м",
+        "До 400 Вт"
+      ],
+      "reviews": [
+        {
+          "id": "b0064259-t1",
+          "kind": "text",
+          "date": "2026-11-15",
+          "title": "Длинный шнур с выключателем",
+          "quote": "Качественная керамика, длинный шнур с выключателем, только плюсы."
+        }
+      ]
+    },
+    {
+      "id": "fito-e27-clip",
+      "sku": "FITO-E27-CLIP",
+      "skuAsProvided": "FITO-E27-CLIP",
+      "kind": "accessory",
+      "status": "ready",
+      "name": "Светильник на прищепке E27 (1,5 м)",
+      "article": "Б0053292",
+      "attributes": {
+        "base": "E27",
+        "cableLengthM": 1.5,
+        "ratedLoadW": 250,
+        "ip": "IP20",
+        "features": [
+          "Прищепка",
+          "Поворотный механизм",
+          "Термостойкий провод",
+          "Выключатель"
+        ]
+      },
+      "media": {
+        "product": "assets/products/B0053292/product.jpg",
+        "gallery": [
+          "assets/products/B0053292/gallery_1.jpg",
+          "assets/products/B0053292/gallery_2.jpg",
+          "assets/products/B0053292/gallery_3.jpg",
+          "assets/products/B0053292/gallery_4.jpg",
+          "assets/products/B0053292/gallery_5.jpg"
+        ],
+        "audio": {
+          "src": "assets/audio/B0053292.mp3",
+          "transcript": "Поворотный светильник на прищепке для террариумов и брудеров. Подходит для керамических, инфракрасных и ультрафиолетовых ламп мощностью до 250 Вт. Прочная прищепка помогает быстро закрепить прибор, а поворотная конструкция — направить свет в нужную сторону. В комплекте термостойкий кабель длиной 1,5 м с кнопочным выключателем.",
+          "durationSec": 23
+        },
+        "package": "assets/products/B0053292/package.jpg"
+      },
+      "purchase": {
+        "showPackage": true,
+        "price": null,
+        "stock": null,
+        "shelfLocation": null
+      },
+      "group": "cables",
+      "shape": "clip",
+      "shortName": "Прищепка E27 · 1,5 м",
+      "summary": "Поворотный патрон E27 на прищепке до 250 Вт с термостойким кабелем 1,5 м.",
+      "chips": [
+        "E27",
+        "Прищепка",
+        "До 250 Вт"
+      ],
+      "reviews": [
+        {
+          "id": "b0053292-v1",
+          "kind": "video",
+          "date": "2026-12-15",
+          "title": "Прищепка держит лепестковую лампу",
+          "quote": "Отличный светильник, советую — поставила лампу-лепесток, отлично держит и прищепка очень хорошая.",
+          "src": "assets/reviews/B0053292/video_1.mp4",
+          "poster": "assets/reviews/B0053292/video_1.jpg"
+        },
+        {
+          "id": "b0053292-t1",
+          "kind": "text",
+          "date": "2026-09-28",
+          "title": "Удобно поворачивать и наклонять",
+          "quote": "Качественный, крепление надёжное, поворачивается и наклоняется без проблем, использую для цветов."
+        },
+        {
+          "id": "b0053292-t2",
+          "kind": "text",
+          "date": "2026-01-16",
+          "title": "Несколько месяцев без поломок",
+          "quote": "Всё хорошо, работает несколько месяцев, ничего не ломается."
+        }
+      ]
+    },
+    {
+      "id": "fito-18w-ra90-e27",
+      "sku": "FITO-18W-Ra90-E27",
+      "skuAsProvided": "FITO-18W-Ra90-E27",
+      "kind": "grow_light",
+      "status": "ready",
+      "name": "Фитолампа E27 с широкой платой 18 Вт",
+      "article": "Б0057710",
+      "attributes": {
+        "powerW": 18,
+        "base": "E27",
+        "photonFluxUmolS": 36,
+        "photonFluxMethod": "расчётные данные производителя",
+        "spectrum": "Полный спектр",
+        "colorTemperatureK": 4000,
+        "ra": ">90",
+        "ip": "IP20",
+        "voltageV": {
+          "min": 220,
+          "max": 240
+        },
+        "warrantyYears": 2,
+        "ledCount": 69
+      },
+      "media": {
+        "product": "assets/products/B0057710/product.jpg",
+        "gallery": [
+          "assets/products/B0057710/gallery_1.jpg",
+          "assets/products/B0057710/gallery_2.jpg",
+          "assets/products/B0057710/gallery_3.jpg"
+        ],
+        "audio": {
+          "src": "assets/audio/B0057710.mp3",
+          "transcript": "Полноспектральная фитолампа мощностью 18 Вт с цоколем E27. Красные и белые светодиоды равномерно расположены на широкой круглой плате, поэтому свет охватывает большую площадь листьев. Лампу можно использовать в светильниках с широким плафоном или без плафона. Мягкое бледно-розовое свечение поддерживает естественные процессы роста на разных этапах развития растений.",
+          "durationSec": 27
+        },
+        "light": {
+          "off": "assets/products/B0057710/light_off.jpg",
+          "on": "assets/products/B0057710/light_on.jpg",
+          "kind": "photo"
+        }
+      },
+      "purchase": {
+        "showPackage": false,
+        "price": null,
+        "stock": null,
+        "shelfLocation": null
+      },
+      "group": "lamps_e27",
+      "shape": "bulb",
+      "shortName": "Широкая плата · 18 Вт",
+      "summary": "Широкая круглая плата в цоколь E27, полный спектр, подходит для открытых светильников.",
+      "chips": [
+        "18 Вт",
+        "E27",
+        "4000 К"
+      ],
+      "reviews": [
+        {
+          "id": "b0057710-v1",
+          "kind": "video",
+          "date": "2026-12-10",
+          "title": "Почти белый свет на кухне",
+          "quote": "Свет практически белый, едва-едва розоватый. Светильник визуально очень приличный, довольно большой, но лёгкий. Докупили белый патрон, собрали, подвесили. Светит так, что в кухне вечером свет не включаем. Прошёл почти месяц — результат налицо.",
+          "src": "assets/reviews/B0057710/video_1.mp4",
+          "poster": "assets/reviews/B0057710/video_1.jpg"
+        },
+        {
+          "id": "b0057710-v2",
+          "kind": "video",
+          "date": "2026-09-06",
+          "title": "Поместилась в настольную лампу",
+          "quote": "Освещает хорошо, площадь освещения приличная. Поместилась в обыкновенную настольную лампу. Пока довольна.",
+          "src": "assets/reviews/B0057710/video_2.mp4",
+          "poster": "assets/reviews/B0057710/video_2.jpg"
+        },
+        {
+          "id": "b0057710-t2",
+          "kind": "text",
+          "date": "2026-10-21",
+          "title": "Подсветка вдали от подоконника",
+          "quote": "Приятное яркое свечение, использую уже где-то неделю с цветами, которым не хватило места на подоконнике — они листики развернули к лампе и выглядят так, будто им этого света достаточно."
+        }
+      ],
+      "relatedProductIds": [
+        "fito-holder-e27-3-m"
+      ]
+    },
+    {
+      "id": "4x-iec-c7-2pin-timer",
+      "sku": "4x IEC C7 2pin+timer",
+      "skuAsProvided": "4х IEC C7 2pin+timer",
+      "kind": "accessory",
+      "status": "ready",
+      "name": "Разветвитель 4× IEC C7 с таймером",
+      "article": "Б0070943",
+      "attributes": {
+        "cableLengthM": 2,
+        "timer": "9 / 12 / 15 ч",
+        "ratedLoadW": 150,
+        "ip": "IP20",
+        "warrantyYears": 2,
+        "features": [
+          "4 выхода IEC C7 2pin",
+          "Встроенный таймер"
+        ]
+      },
+      "media": {
+        "product": "assets/products/B0070943/product.jpg",
+        "gallery": [
+          "assets/products/B0070943/gallery_1.jpg",
+          "assets/products/B0070943/gallery_2.jpg",
+          "assets/products/B0070943/gallery_3.jpg",
+          "assets/products/B0070943/gallery_4.jpg",
+          "assets/products/B0070943/gallery_5.jpg",
+          "assets/products/B0070943/gallery_6.jpg"
+        ],
+        "audio": {
+          "src": "assets/audio/B0070943.mp3",
+          "transcript": "Сетевой разветвитель с четырьмя выходами IEC C7 для подключения до четырёх линейных фитосветильников к одной розетке. Встроенный таймер автоматически управляет включением и выключением освещения, помогая поддерживать регулярный режим досветки. Длина кабеля — 2 метра. Удобное решение для одновременного подключения нескольких светильников на стеллаже или подоконнике.",
+          "durationSec": 25
+        }
+      },
+      "purchase": {
+        "showPackage": false,
+        "price": null,
+        "stock": null,
+        "shelfLocation": null
+      },
+      "group": "cables",
+      "shape": "kit",
+      "shortName": "Разветвитель + таймер",
+      "summary": "Подключает до 4 линейных светильников к одной розетке, встроенный таймер 9/12/15 ч.",
+      "chips": [
+        "4 выхода C7",
+        "Таймер",
+        "2 м"
+      ],
+      "reviews": [],
+      "reviewsStatus": "none"
+    },
+    {
+      "id": "fito-holder-e27-1-5-m",
+      "sku": "FITO-Holder E27 1.5 m",
+      "skuAsProvided": "FITO-Holder E27 1.5 м",
+      "kind": "accessory",
+      "status": "ready",
+      "name": "Подвес ЭРА FITO-Holder E27 1,5 м",
+      "article": "Б0057286",
+      "attributes": {
+        "base": "E27",
+        "cableLengthM": 1.5,
+        "maxWeightKg": 0.5,
+        "warrantyYears": 2,
+        "features": [
+          "Вилка",
+          "Выключатель на проводе",
+          "Силиконовый чехол"
+        ]
+      },
+      "media": {
+        "product": "assets/products/B0057286/product.jpg",
+        "gallery": [
+          "assets/products/B0057286/gallery_1.jpg",
+          "assets/products/B0057286/gallery_2.jpg",
+          "assets/products/B0057286/gallery_3.jpg"
+        ],
+        "audio": {
+          "src": "assets/audio/B0057286.mp3",
+          "transcript": "Подвесной патрон E27 с кабелем длиной 1,5 метра и кнопочным выключателем на шнуре. Подходит для фитоламп с цоколем E27: лампу можно выбрать отдельно и установить в патрон без дополнительных переходников. Силиконовый защитный чехол помогает уберечь патрон от пыли и влаги. Удобен для организации подсветки растений над подоконником, полкой или стеллажом.",
+          "durationSec": 26
+        }
+      },
+      "purchase": {
+        "showPackage": false,
+        "price": null,
+        "stock": null,
+        "shelfLocation": null
+      },
+      "group": "cables",
+      "shape": "acc",
+      "shortName": "Подвес E27 · 1,5 м",
+      "summary": "Подвесной патрон E27 с проводом 1,5 м, выключателем и силиконовым чехлом.",
+      "chips": [
+        "E27",
+        "1,5 м",
+        "Выключатель"
+      ],
+      "reviews": [
+        {
+          "id": "b0057286-v1",
+          "kind": "video",
+          "date": "2026-02-27",
+          "title": "Длины провода оказалось достаточно",
+          "quote": "Товар целый, работает нормально, длина от цоколя к выключателю и от выключателя к вилке — вполне хватило. [...]",
+          "src": "assets/reviews/B0057286/video_1.mp4",
+          "poster": "assets/reviews/B0057286/video_1.jpg"
+        },
+        {
+          "id": "b0057286-v2",
+          "kind": "video",
+          "date": "2026-05-03",
+          "title": "Подвес фитолампы для цветов",
+          "quote": "Провод с цоколем мне понравился, не тяжёлый, пришла домой и сразу подвесила для цветов, вкрутив лампочку для цветов.",
+          "src": "assets/reviews/B0057286/video_2.mp4",
+          "poster": "assets/reviews/B0057286/video_2.jpg"
+        },
+        {
+          "id": "b0057286-t1",
+          "kind": "text",
+          "date": "2026-02-04",
+          "title": "Выключатель на проводе и крючок",
+          "quote": "Использую патрон для досветки растений. Удобно, что есть выключатель на шнуре и крючок, который добавляет удобства при использовании. Растюхи говорят спасибо."
+        }
+      ]
+    },
+    {
+      "id": "fito-holder-e27-3-m",
+      "sku": "FITO-Holder E27 3 m",
+      "skuAsProvided": "FITO-Holder E27 3 м",
+      "kind": "accessory",
+      "status": "pilot_accessory",
+      "name": "Подвес ЭРА FITO-Holder E27 3 м",
+      "article": "Б0061585",
+      "attributes": {
+        "base": "E27",
+        "cableLengthM": 3,
+        "features": [
+          "Вилка",
+          "Выключатель на проводе",
+          "Элемент для подвешивания"
+        ],
+        "ratedLoadW": 50,
+        "voltageV": null,
+        "warrantyYears": 2
+      },
+      "media": {
+        "product": "assets/products/fito-holder-e27-3m/product.webp",
+        "detail": "assets/products/fito-holder-e27-3m/socket_detail.webp",
+        "gallery": [
+          "assets/products/fito-holder-e27-3m/product.webp",
+          "assets/products/fito-holder-e27-3m/socket_detail.webp",
+          "assets/products/B0061585/gallery_1.jpg",
+          "assets/products/B0061585/gallery_2.jpg",
+          "assets/products/B0061585/gallery_3.jpg"
+        ],
+        "audio": {
+          "src": "assets/audio/B0061585.mp3",
+          "transcript": "Подвесной патрон E27 с трёхметровым кабелем и выключателем на шнуре. Предназначен для фитоламп с цоколем E27, которые можно подобрать отдельно в зависимости от потребностей растений. Подвес не требует дополнительных тросов для установки, поэтому помогает быстро разместить источник света на нужной высоте. Силиконовый чехол защищает патрон от пыли и влаги.",
+          "durationSec": 25
+        },
+        "package": "assets/products/B0061585/package.jpg"
+      },
+      "purchase": {
+        "showPackage": true,
+        "price": null,
+        "stock": null,
+        "shelfLocation": null
+      },
+      "shortName": "Подвес E27 · 3 м",
+      "group": "cables",
+      "shape": "acc",
+      "summary": "Подвесной патрон E27 с трёхметровым проводом, выключателем и силиконовым чехлом.",
+      "chips": [
+        "E27",
+        "Кабель 3 м",
+        "Выключатель"
+      ],
+      "reviews": [
+        {
+          "id": "b0061585-v1",
+          "kind": "video",
+          "date": "2026-11-09",
+          "title": "Удобная длина и выключатель",
+          "quote": "Провод отлично подошёл, комфортная длина, удобный выключатель и регулировочная штучка, которую я приспособила как крючок. Рекомендую!",
+          "src": "assets/reviews/B0061585/video_1.mp4",
+          "poster": "assets/reviews/B0061585/video_1.jpg"
+        },
+        {
+          "id": "b0061585-t1",
+          "kind": "text",
+          "date": "2026-03-05",
+          "title": "Высоту подвеса легко регулировать",
+          "quote": "Получила то, что хотела, покупала для фитолампы. Провод не жёсткий, достаточно длинный, есть крепление. Удобно регулировать высоту подвески — рассада довольна."
+        },
+        {
+          "id": "b0061585-t2",
+          "kind": "text",
+          "date": "2025-12-27",
+          "title": "Цветник в подвале зимой",
+          "quote": "Работает отлично. Это уже вторая. Первая прослужила год и продолжает служить. Освещает мой цветник в подвале всю зиму, а весной вся эта красота во дворе."
+        },
+        {
+          "id": "b0061585-t3",
+          "kind": "text",
+          "date": "2026-06-09",
+          "title": "Фитолампа в оконном проёме",
+          "quote": "Отличный патрон с проводом для моих целей, вкрутила фитолампу и подвесила в оконный проём."
+        }
+      ]
+    },
+    {
+      "id": "ft-c7-plug-1-5",
+      "sku": "FT-C7-plug-1,5",
+      "skuAsProvided": "FT-С7-plug-1,5",
+      "kind": "accessory",
+      "status": "ready",
+      "name": "Кабель питания IEC C7 (1,5 м)",
+      "article": "Б0051729",
+      "attributes": {
+        "cableLengthM": 1.5,
+        "ip": "IP20",
+        "warrantyYears": 2,
+        "features": [
+          "Разъём IEC C7",
+          "Стандартная вилка"
+        ]
+      },
+      "media": {
+        "product": "assets/products/B0051729/product.jpg",
+        "gallery": [
+          "assets/products/B0051729/gallery_1.jpg",
+          "assets/products/B0051729/gallery_2.jpg",
+          "assets/products/B0051729/gallery_3.jpg",
+          "assets/products/B0051729/gallery_4.jpg",
+          "assets/products/B0051729/gallery_5.jpg"
+        ],
+        "audio": {
+          "src": "assets/audio/B0051729.mp3",
+          "transcript": "Кабель питания длиной 1,5 метра с разъёмом IEC C7 для подключения линейных светильников. Предназначен, в частности, для фитосветильников ЭРА серий FITO T5-N и T5-Ra90. Двухжильный кабель с вилкой обеспечивает подключение прибора к электросети. Подходит для организации отдельного подключения светильника или замены штатного сетевого шнура.",
+          "durationSec": 25
+        }
+      },
+      "purchase": {
+        "showPackage": false,
+        "price": null,
+        "stock": null,
+        "shelfLocation": null
+      },
+      "group": "cables",
+      "shape": "acc",
+      "shortName": "Кабель C7 · 1,5 м",
+      "summary": "Сетевой кабель длиной 1,5 м с разъёмом IEC C7 для линейных светильников Т5.",
+      "chips": [
+        "IEC C7",
+        "1,5 м"
+      ],
+      "reviews": [
+        {
+          "id": "b0051729-v1",
+          "kind": "video",
+          "date": "2026-03-18",
+          "title": "Полтора метра вместо короткого шнура",
+          "quote": "Заказала фитолампы с очень короткими проводами, переподключила линейно, но всё равно не дотягивались. Провод 1,5 метра подошёл идеально. Фирма проверенная, качество отличное и надёжное.",
+          "src": "assets/reviews/B0051729/video_1.mp4",
+          "poster": "assets/reviews/B0051729/video_1.jpg"
+        },
+        {
+          "id": "b0051729-v2",
+          "kind": "video",
+          "date": "2026-03-01",
+          "title": "Белый кабель нужной длины",
+          "quote": "Всё подключила. Давно искала данный провод, нужен был именно белого цвета и длиной 1,5 м, т.к. в комплекте к лампе шёл 1 м, мне это было неудобно. Рекомендую.",
+          "src": "assets/reviews/B0051729/video_2.mp4",
+          "poster": "assets/reviews/B0051729/video_2.jpg"
+        },
+        {
+          "id": "b0051729-t1",
+          "kind": "text",
+          "date": "2026-02-16",
+          "title": "Подключение лампы на другом стеллаже",
+          "quote": "Провод подошёл, лампа горит. Мне надо было её подключить на другой стеллаж."
+        }
+      ]
+    },
+    {
+      "id": "fito-hanger",
+      "sku": "FITO-Hanger",
+      "skuAsProvided": "FITO-Hanger",
+      "kind": "accessory",
+      "status": "ready",
+      "name": "Кронштейн на присоске FITO-Hanger",
+      "article": "Б0056912",
+      "attributes": {
+        "mounting": "Вакуумная присоска",
+        "maxWeightKg": 0.5,
+        "bodyColor": "Белый",
+        "features": [
+          "Без сверления",
+          "Для стекла и гладких поверхностей"
+        ]
+      },
+      "media": {
+        "product": "assets/products/B0056912/product.jpg",
+        "gallery": [
+          "assets/products/B0056912/gallery_1.jpg",
+          "assets/products/B0056912/gallery_2.jpg",
+          "assets/products/B0056912/gallery_3.jpg",
+          "assets/products/B0056912/gallery_4.jpg",
+          "assets/products/B0056912/gallery_5.jpg"
+        ],
+        "audio": {
+          "src": "assets/audio/B0056912.mp3",
+          "transcript": "Кронштейн для размещения фитосветильников над растениями. Крепится с помощью присоски к стеклу и другим гладким поверхностям — например, к оконному стеклу или стенке теплицы. Подходит для линейных светильников и фитоламп, выдерживает нагрузку до 0,5 кг. Позволяет закрепить источник света над растениями без сверления и дополнительных крепёжных отверстий.",
+          "durationSec": 24
+        }
+      },
+      "purchase": {
+        "showPackage": false,
+        "price": null,
+        "stock": null,
+        "shelfLocation": null
+      },
+      "group": "cables",
+      "shape": "acc",
+      "shortName": "Кронштейн на стекло",
+      "summary": "Крепление на оконное стекло и гладкие поверхности без сверления (до 0,5 кг).",
+      "chips": [
+        "Присоска",
+        "До 0,5 кг"
+      ],
+      "reviews": [
+        {
+          "id": "b0056912-v1",
+          "kind": "video",
+          "date": "2026-04-01",
+          "title": "Крепление кронштейна к оконному стеклу",
+          "quote": "Кронштейн в комплекте идёт один, не пара. В остальном всё соответствует, саморезы и крепления в наличии. В основании силиконовая липкая прокладка и дополнительный зажим для подтягивания. Я креплю к стеклу — держится очень прочно.",
+          "src": "assets/reviews/B0056912/video_1.mp4",
+          "poster": "assets/reviews/B0056912/video_1.jpg"
+        },
+        {
+          "id": "b0056912-v2",
+          "kind": "video",
+          "date": "2026-06-19",
+          "title": "Два кронштейна на метровую лампу",
+          "quote": "Держит хорошо. На метровый светильник заказала 2 штуки.",
+          "src": "assets/reviews/B0056912/video_2.mp4",
+          "poster": "assets/reviews/B0056912/video_2.jpg"
+        },
+        {
+          "id": "b0056912-t1",
+          "kind": "text",
+          "date": "2026-07-30",
+          "title": "Две недели на подоконнике",
+          "quote": "На стекло присосались намертво, фитолампа села как влитая. Спокойно держит длинную лампу 115 см уже две недели. Очень удобно регулировать высоту — достаточно просто перевесить присоску выше или ниже."
+        }
+      ]
+    },
+    {
+      "id": "ft-c7-plug-3",
+      "sku": "FT-C7-plug-3",
+      "skuAsProvided": "FT-С7-plug-3",
+      "kind": "accessory",
+      "status": "ready",
+      "name": "Кабель питания IEC C7 (3 м)",
+      "article": "Б0066960",
+      "attributes": {
+        "cableLengthM": 3,
+        "ip": "IP20",
+        "warrantyYears": 2,
+        "features": [
+          "Разъём IEC C7"
+        ]
+      },
+      "media": {
+        "product": "assets/products/B0066960/product.jpg",
+        "gallery": [
+          "assets/products/B0066960/gallery_1.jpg",
+          "assets/products/B0066960/gallery_2.jpg"
+        ],
+        "audio": {
+          "src": "assets/audio/B0066960.mp3",
+          "transcript": "Кабель питания длиной 3 метра с разъёмом IEC C7 предназначен для подключения линейных фитосветильников ЭРА к электросети. Помогает разместить светильник на удобном расстоянии от розетки и организовать досветку на подоконнике, стеллаже или в теплице. Подходит для приборов с соответствующим разъёмом C7.",
+          "durationSec": 21
+        }
+      },
+      "purchase": {
+        "showPackage": false,
+        "price": null,
+        "stock": null,
+        "shelfLocation": null
+      },
+      "group": "cables",
+      "shape": "acc",
+      "shortName": "Кабель C7 · 3 м",
+      "summary": "Удлинённый сетевой кабель 3 м с разъёмом IEC C7 для линейных светильников.",
+      "chips": [
+        "IEC C7",
+        "3 м"
+      ],
+      "reviews": [
+        {
+          "id": "b0066960-t1",
+          "kind": "text",
+          "date": "2026-05-04",
+          "title": "Когда розетка далеко от лампы",
+          "quote": "Длинный провод для фитоламп, удобно для эксплуатации, т.к. розетки не всегда близко находятся для подключения фитолампы."
+        },
+        {
+          "id": "b0066960-t2",
+          "kind": "text",
+          "date": "2026-03-26",
+          "title": "Подключение к линейному фитосветильнику",
+          "quote": "Удлинённый провод покупал для фитосветильника. Подключил — светильник работает. При необходимости можно покупать, обратив внимание на разъём: два или три контакта."
+        },
+        {
+          "id": "b0066960-t3",
+          "kind": "text",
+          "date": "2026-04-12",
+          "title": "Повторная покупка кабеля для светильника",
+          "quote": "Покупаю не в первый раз. Всё хорошо работает. Очень удобно, что можно подобрать к светильнику шнур необходимой длины и всё как конструктор собирается."
+        }
+      ]
+    },
+    {
+      "id": "fito-9w-t5-ra90",
+      "sku": "FITO-9W-T5-Ra90",
+      "skuAsProvided": "FITO-9W-T5-Ra90",
+      "kind": "grow_light",
+      "status": "ready",
+      "name": "Линейный Т5 полного спектра 9 Вт",
+      "article": "Б0049311",
+      "attributes": {
+        "powerW": 9,
+        "photonFluxUmolS": 18,
+        "photonFluxMethod": "расчётные данные производителя",
+        "spectrum": "Полный спектр",
+        "colorTemperatureK": 4000,
+        "ra": "90",
+        "ip": "IP20",
+        "dimensionsMm": "573×22×34,5",
+        "voltageV": {
+          "min": 220,
+          "max": 240
+        },
+        "warrantyYears": 2,
+        "ledCount": 30
+      },
+      "media": {
+        "product": "assets/products/B0049311/product.jpg",
+        "gallery": [
+          "assets/products/B0049311/gallery_1.jpg",
+          "assets/products/B0049311/gallery_2.jpg",
+          "assets/products/B0049311/gallery_3.jpg",
+          "assets/products/B0049311/gallery_4.jpg",
+          "assets/products/B0049311/gallery_5.jpg"
+        ],
+        "audio": {
+          "src": "assets/audio/B0049311.mp3",
+          "transcript": "Линейный фитосветильник мощностью 9 Вт с полным спектром подходит для досветки растений на разных этапах развития. Его свечение не имеет резкого фиолетового оттенка и комфортно для глаз. Низкий коэффициент пульсации помогает сделать дополнительное освещение более комфортным. Рекомендуемое расстояние до растений — 5–35 см; для настройки продолжительности досветки можно использовать таймер.",
+          "durationSec": 28
+        },
+        "package": "assets/products/B0049311/package.jpg"
+      },
+      "purchase": {
+        "showPackage": true,
+        "price": null,
+        "stock": null,
+        "shelfLocation": null
+      },
+      "group": "luminaires",
+      "shape": "linear",
+      "shortName": "Т5 полный · 9 Вт",
+      "summary": "Длина 57 см, полный спектр без фиолетового оттенка, соединение в линию до 14 шт.",
+      "chips": [
+        "9 Вт",
+        "57 см",
+        "Полный спектр"
+      ],
+      "reviews": [
+        {
+          "id": "b0049311-t1",
+          "kind": "text",
+          "date": "2026-04-06",
+          "title": "Свет комфортен для глаз",
+          "quote": "Хороший светильник. Свет не фиолетовый, для глаз нормуль."
+        },
+        {
+          "id": "b0049311-t2",
+          "kind": "text",
+          "date": "2026-08-12",
+          "title": "Можно соединять несколько светильников",
+          "quote": "Светильник рабочий. Мне нравится, можно подсоединить второй через переходник (в комплекте)."
+        },
+        {
+          "id": "b0049311-t3",
+          "kind": "text",
+          "date": "2026-04-09",
+          "title": "Кактусы и клубника под лампами",
+          "quote": "Беру уже не первый раз (их уже 5). Очень действенная. У меня под двумя стоят кактусы, цветут, а теперь ещё и плоды стали давать. Под другими тремя рассада с клубникой — уже вот дома первую клубнику собрали."
+        }
+      ]
+    },
+    {
+      "id": "fito-14w-t5-ra90",
+      "sku": "FITO-14W-T5-Ra90",
+      "skuAsProvided": "FITO-14W-T5-Ra90",
+      "kind": "grow_light",
+      "status": "ready",
+      "name": "Линейный Т5 полного спектра 14 Вт",
+      "article": "Б0049312",
+      "attributes": {
+        "powerW": 14,
+        "photonFluxUmolS": 28,
+        "photonFluxMethod": "расчётные данные производителя",
+        "spectrum": "Полный спектр",
+        "colorTemperatureK": 4000,
+        "ra": "90",
+        "ip": "IP20",
+        "dimensionsMm": "873×22×34,5",
+        "voltageV": {
+          "min": 220,
+          "max": 240
+        },
+        "warrantyYears": 2,
+        "ledCount": 48
+      },
+      "media": {
+        "product": "assets/products/B0049312/product.jpg",
+        "gallery": [
+          "assets/products/B0049312/gallery_1.jpg",
+          "assets/products/B0049312/gallery_2.jpg",
+          "assets/products/B0049312/gallery_3.jpg",
+          "assets/products/B0049312/gallery_4.jpg",
+          "assets/products/B0049312/gallery_5.jpg",
+          "assets/products/B0049312/gallery_6.jpg"
+        ],
+        "audio": {
+          "src": "assets/audio/B0049312.mp3",
+          "transcript": "Линейный фитосветильник мощностью 14 Вт с полным спектром предназначен для дополнительного освещения растений на всём протяжении их развития. Свет сочетает необходимые для фотосинтеза длины волн и не создаёт яркого фиолетового свечения. Низкая пульсация делает свет более комфортным для глаз. Рекомендуемое расстояние до растений — 5–35 см; для автоматизации режима можно подключить таймер.",
+          "durationSec": 29
+        },
+        "package": "assets/products/B0049312/package.jpg"
+      },
+      "purchase": {
+        "showPackage": true,
+        "price": null,
+        "stock": null,
+        "shelfLocation": null
+      },
+      "group": "luminaires",
+      "shape": "linear",
+      "shortName": "Т5 полный · 14 Вт",
+      "summary": "Длина 87 см, комфортный полный спектр с низкой пульсацией, соединение в линию до 10 шт.",
+      "chips": [
+        "14 Вт",
+        "87 см",
+        "Полный спектр"
+      ],
+      "reviews": [
+        {
+          "id": "b0049312-t1",
+          "kind": "text",
+          "date": "2026-04-23",
+          "title": "Белый свет приятнее фиолетового",
+          "quote": "Отличные лампы. Белый свет приятнее фиолетового."
+        },
+        {
+          "id": "b0049312-t2",
+          "kind": "text",
+          "date": "2026-05-14",
+          "title": "Два светильника на полке",
+          "quote": "Лампа яркая, брала суккулентам две на полку. По длине аккурат вошли. Монтаж лёгкий."
+        },
+        {
+          "id": "b0049312-t3",
+          "kind": "text",
+          "date": "2026-08-10",
+          "title": "Рассада томатов и перцев",
+          "quote": "Две лампы позволили вырастить рассаду 36 томатов и перцев. Причём в отличие от простого выращивания на окне не было вытягивания."
+        }
+      ]
+    },
+    {
+      "id": "fito-18w-t5-ra90",
+      "sku": "FITO-18W-T5-Ra90",
+      "skuAsProvided": "FITO-18W-T5-Ra90",
+      "kind": "grow_light",
+      "status": "ready",
+      "name": "Линейный Т5 полного спектра 18 Вт",
+      "article": "Б0049313",
+      "attributes": {
+        "powerW": 18,
+        "photonFluxUmolS": 36,
+        "photonFluxMethod": "расчётные данные производителя",
+        "spectrum": "Полный спектр",
+        "colorTemperatureK": 4000,
+        "ra": "90",
+        "ip": "IP20",
+        "dimensionsMm": "1173×22×34,5",
+        "voltageV": {
+          "min": 220,
+          "max": 240
+        },
+        "warrantyYears": 2,
+        "ledCount": 60
+      },
+      "media": {
+        "product": "assets/products/B0049313/product.jpg",
+        "gallery": [
+          "assets/products/B0049313/gallery_1.jpg",
+          "assets/products/B0049313/gallery_2.jpg",
+          "assets/products/B0049313/gallery_3.jpg",
+          "assets/products/B0049313/gallery_4.jpg",
+          "assets/products/B0049313/gallery_5.jpg",
+          "assets/products/B0049313/gallery_6.jpg",
+          "assets/products/B0049313/gallery_7.jpg"
+        ],
+        "audio": {
+          "src": "assets/audio/B0049313.mp3",
+          "transcript": "Полноспектральный линейный фитосветильник мощностью 18 Вт для досветки рассады, зелени и комнатных растений. Его спектр подходит для разных культур и этапов развития, а свечение не имеет резкого фиолетового оттенка. Светильник помогает поддерживать рост растений и формирование характерных для них аромата и вкуса.",
+          "durationSec": 21
+        },
+        "package": "assets/products/B0049313/package.jpg"
+      },
+      "purchase": {
+        "showPackage": true,
+        "price": null,
+        "stock": null,
+        "shelfLocation": null
+      },
+      "group": "luminaires",
+      "shape": "linear",
+      "shortName": "Т5 полный · 18 Вт",
+      "summary": "Длина 117 см, полный спектр на весь широкий подоконник, без резкого фиолетового.",
+      "chips": [
+        "18 Вт",
+        "117 см",
+        "Полный спектр"
+      ],
+      "reviews": [
+        {
+          "id": "b0049313-v1",
+          "kind": "video",
+          "date": "2026-03-18",
+          "title": "Свет не раздражает глаза",
+          "quote": "Замечательный светильник, не раздражает глаза как фиолетовые, для рассады разницы не заметил, купил уже второй. Длина 1,2 м, удобно размещается на окне до второй створки. Рекомендую.",
+          "src": "assets/reviews/B0049313/video_1.mp4",
+          "poster": "assets/reviews/B0049313/video_1.jpg"
+        },
+        {
+          "id": "b0049313-t1",
+          "kind": "text",
+          "date": "2026-10-11",
+          "title": "Тёплое слегка розовое свечение",
+          "quote": "Отличная лампа по очень хорошей цене. Приятное свечение, не раздражает глаза, свет тёплый чуть розовый."
+        },
+        {
+          "id": "b0049313-t3",
+          "kind": "text",
+          "date": "2026-11-19",
+          "title": "Орхидеи и пеларгонии цветут",
+          "quote": "Лампы великолепные. Под ними всё прекрасно растёт и цветёт. В ноябре цветут орхидеи, пеларгонии, хойи. Удобно и жёстко соединяются линейно!"
+        },
+        {
+          "id": "b0049313-t4",
+          "kind": "text",
+          "date": "2026-11-14",
+          "title": "Подсветка цветов осенью и зимой",
+          "quote": "Это уже мой второй заказ на такую лампу. Очень понравилась, теперь цветы получают достаточно света в осенне-зимнее время."
+        }
+      ]
+    },
+    {
+      "id": "fito-9w-t5-n",
+      "sku": "FITO-9W-T5-N",
+      "skuAsProvided": "FITO-9W-Т5-N",
+      "kind": "grow_light",
+      "status": "ready",
+      "name": "Линейный Т5 красно-синий 9 Вт",
+      "article": "Б0045231",
+      "attributes": {
+        "powerW": 9,
+        "photonFluxUmolS": 16.2,
+        "photonFluxMethod": "расчётные данные производителя",
+        "spectrum": "Красно-синий",
+        "colorTemperatureK": 1200,
+        "ip": "IP20",
+        "dimensionsMm": "573×22×34,5",
+        "voltageV": {
+          "min": 220,
+          "max": 240
+        },
+        "warrantyYears": 2,
+        "ledCount": 57
+      },
+      "media": {
+        "product": "assets/products/B0045231/product.jpg",
+        "gallery": [
+          "assets/products/B0045231/gallery_1.jpg",
+          "assets/products/B0045231/gallery_2.jpg",
+          "assets/products/B0045231/gallery_3.jpg",
+          "assets/products/B0045231/gallery_4.jpg"
+        ],
+        "audio": {
+          "src": "assets/audio/B0045231.mp3",
+          "transcript": "Линейный фитосветильник мощностью 9 Вт с красно-синим спектром. Удлинённый корпус удобно размещать над подоконником, стеллажом или в теплице. Несколько светильников можно соединить в одну цепь — до 14 приборов одновременно. В комплект входят кабель для подключения к сети, защитный колпачок и крепления для монтажа или подвешивания.",
+          "durationSec": 23
+        },
+        "package": "assets/products/B0045231/package.jpg"
+      },
+      "purchase": {
+        "showPackage": true,
+        "price": null,
+        "stock": null,
+        "shelfLocation": null
+      },
+      "group": "luminaires",
+      "shape": "linear",
+      "shortName": "Т5 красно-синий · 9 Вт",
+      "summary": "Длина 57 см, красно-синий спектр, соединение в единую цепь до 14 светильников.",
+      "chips": [
+        "9 Вт",
+        "57 см",
+        "Красно-синий"
+      ],
+      "reviews": [
+        {
+          "id": "b0045231-v2",
+          "kind": "video",
+          "date": "2026-11-14",
+          "title": "Две лампы соединяются между собой",
+          "quote": "Соединили 2 лампы, за эту возможность спасибо производителю, работают без нареканий.",
+          "src": "assets/reviews/B0045231/video_2.mp4",
+          "poster": "assets/reviews/B0045231/video_2.jpg"
+        },
+        {
+          "id": "b0045231-t1",
+          "kind": "text",
+          "date": "2026-11-21",
+          "title": "Томаты на подоконнике поздней осенью",
+          "quote": "Перенесла куст томата с балкона на подоконник. При нехватке света в ноябре помидорки начали вянуть, но с установкой фитолампы ситуация улучшилась: появился зелёный листочек и помидорки продолжают поспевать и краснеть."
+        }
+      ]
+    },
+    {
+      "id": "fito-14w-t5-n",
+      "sku": "FITO-14W-T5-N",
+      "skuAsProvided": "FITO-14W-Т5-N",
+      "kind": "grow_light",
+      "status": "ready",
+      "name": "Линейный Т5 красно-синий 14 Вт",
+      "article": "Б0045232",
+      "attributes": {
+        "powerW": 14,
+        "photonFluxUmolS": 25.2,
+        "photonFluxMethod": "расчётные данные производителя",
+        "spectrum": "Красно-синий",
+        "colorTemperatureK": 1200,
+        "ip": "IP20",
+        "dimensionsMm": "873×22×34,5",
+        "voltageV": {
+          "min": 220,
+          "max": 240
+        },
+        "warrantyYears": 2,
+        "ledCount": 90
+      },
+      "media": {
+        "product": "assets/products/B0045232/product.jpg",
+        "gallery": [
+          "assets/products/B0045232/gallery_1.jpg",
+          "assets/products/B0045232/gallery_2.jpg",
+          "assets/products/B0045232/gallery_3.jpg",
+          "assets/products/B0045232/gallery_4.jpg"
+        ],
+        "audio": {
+          "src": "assets/audio/B0045232.mp3",
+          "transcript": "Линейный фитосветильник мощностью 14 Вт с красно-синим спектром предназначен для досветки рассады и комнатных растений. Свет красной и синей областей спектра поддерживает фотосинтез и помогает растениям развиваться без недостатка освещения. Удлинённый корпус подходит для подоконников и стеллажей; несколько светильников можно соединять в линию — до 10 приборов.",
+          "durationSec": 25
+        }
+      },
+      "purchase": {
+        "showPackage": false,
+        "price": null,
+        "stock": null,
+        "shelfLocation": null
+      },
+      "group": "luminaires",
+      "shape": "linear",
+      "shortName": "Т5 красно-синий · 14 Вт",
+      "summary": "Длина 87 см, красно-синий спектр для рассады, соединение в линию до 10 шт.",
+      "chips": [
+        "14 Вт",
+        "87 см",
+        "Красно-синий"
+      ],
+      "reviews": [
+        {
+          "id": "b0045232-v1",
+          "kind": "video",
+          "date": "2026-04-08",
+          "title": "Яркий свет без ослепления глаз",
+          "quote": "Отличная лампа! Купил её для досветки саженцев винограда. Визуально светит ярко и приятно для растений, при этом не слепит. Сильно не греется.",
+          "src": "assets/reviews/B0045232/video_1.mp4",
+          "poster": "assets/reviews/B0045232/video_1.jpg"
+        },
+        {
+          "id": "b0045232-v2",
+          "kind": "video",
+          "date": "2026-10-16",
+          "title": "Арбуз и лимоны пошли в рост",
+          "quote": "Отличные фитолампы, свою функцию выполняют на отлично: даже арбуз попёр в рост, а на лимонах пошёл новый прирост.",
+          "src": "assets/reviews/B0045232/video_2.mp4",
+          "poster": "assets/reviews/B0045232/video_2.jpg"
+        },
+        {
+          "id": "b0045232-t2",
+          "kind": "text",
+          "date": "2026-06-04",
+          "title": "Рассада на первом этаже",
+          "quote": "Лампа супер, рассаде зашла на ура. Живу на первом этаже, солнца мало, лампа выручила. Часть рассады отдали друзьям на 9-й этаж, но у нас выросла ничуть не хуже!"
+        }
+      ]
+    },
+    {
+      "id": "fito-16w-t5-n",
+      "sku": "FITO-16W-T5-N",
+      "skuAsProvided": "FITO-16W-Т5-N",
+      "kind": "grow_light",
+      "status": "ready",
+      "name": "Линейный Т5 красно-синий 16 Вт",
+      "article": "Б0045233",
+      "attributes": {
+        "powerW": 16,
+        "photonFluxUmolS": 28.8,
+        "photonFluxMethod": "расчётные данные производителя",
+        "spectrum": "Красно-синий",
+        "colorTemperatureK": 1200,
+        "ip": "IP20",
+        "dimensionsMm": "1173×22×34,5",
+        "voltageV": {
+          "min": 220,
+          "max": 240
+        },
+        "warrantyYears": 2,
+        "ledCount": 102
+      },
+      "media": {
+        "product": "assets/products/B0045233/product.jpg",
+        "gallery": [
+          "assets/products/B0045233/gallery_1.jpg",
+          "assets/products/B0045233/gallery_2.jpg",
+          "assets/products/B0045233/gallery_3.jpg",
+          "assets/products/B0045233/gallery_4.jpg",
+          "assets/products/B0045233/gallery_5.jpg",
+          "assets/products/B0045233/gallery_6.jpg"
+        ],
+        "audio": {
+          "src": "assets/audio/B0045233.mp3",
+          "transcript": "Линейный фитосветильник мощностью 16 Вт с красно-синим спектром подходит для рассады паслёновых культур, выращивания зелени на подоконнике и досветки комнатных цветов. Сочетание красного и синего света поддерживает развитие корней и листьев и помогает избежать вытягивания растений. Рекомендуемое расстояние от светильника до растений — 5–35 см. До восьми приборов можно соединить в одну линию.",
+          "durationSec": 29
+        },
+        "package": "assets/products/B0045233/package.jpg"
+      },
+      "purchase": {
+        "showPackage": true,
+        "price": null,
+        "stock": null,
+        "shelfLocation": null
+      },
+      "group": "luminaires",
+      "shape": "linear",
+      "shortName": "Т5 красно-синий · 16 Вт",
+      "summary": "Длина 117 см, красно-синий спектр для рассады и зелени, соединение в линию до 8 шт.",
+      "chips": [
+        "16 Вт",
+        "117 см",
+        "Красно-синий"
+      ],
+      "reviews": [
+        {
+          "id": "b0045233-v1",
+          "kind": "video",
+          "date": "2026-03-02",
+          "title": "Яркий и приятный свет",
+          "quote": "Покупаю уже вторую такую лампу, свет яркий, приятный! Всем рекомендую!",
+          "src": "assets/reviews/B0045233/video_1.mp4",
+          "poster": "assets/reviews/B0045233/video_1.jpg"
+        },
+        {
+          "id": "b0045233-t1",
+          "kind": "text",
+          "date": "2026-09-20",
+          "title": "Крепления докупили к светильнику",
+          "quote": "Лампа рабочая. Светит хорошо, не нагревается. Дополнительно купила крепления на лампу и всё супер."
+        },
+        {
+          "id": "b0045233-t2",
+          "kind": "text",
+          "date": "2026-05-14",
+          "title": "Алоэ в тёмном углу",
+          "quote": "Прошёл месяц с момента покупки. Пришлось убрать растения от кошки с подоконника в тёмный угол и повесить эту лампу. Результат великолепный — два растения алоэ пошли в бурный рост, листья толстые, сочные."
+        }
+      ]
+    },
+    {
+      "id": "fito-35w-ra90",
+      "sku": "FITO-35W-Ra90",
+      "skuAsProvided": "FITO-35W-Ra90",
+      "kind": "grow_light",
+      "status": "ready",
+      "name": "Линейный светильник 35 Вт (≈1 м)",
+      "article": "Б0069719",
+      "attributes": {
+        "powerW": 35,
+        "photonFluxUmolS": 63,
+        "photonFluxMethod": "расчётные данные производителя",
+        "spectrum": "Полный спектр",
+        "colorTemperatureK": 4100,
+        "ra": "90",
+        "ip": "IP20",
+        "dimensionsMm": "970×22×34,5",
+        "voltageV": {
+          "min": 220,
+          "max": 240
+        },
+        "warrantyYears": 2,
+        "ledCount": 60
+      },
+      "media": {
+        "product": "assets/products/B0069719/product.jpg",
+        "gallery": [
+          "assets/products/B0069719/gallery_1.jpg",
+          "assets/products/B0069719/gallery_2.jpg",
+          "assets/products/B0069719/gallery_3.jpg"
+        ],
+        "audio": {
+          "src": "assets/audio/B0069719.mp3",
+          "transcript": "Полноспектральный светодиодный фитосветильник мощностью 35 Вт и длиной около одного метра подходит для растений на всех этапах развития. Сочетание белого света и красной составляющей помогает поддерживать фотосинтез, рост и развитие культур. Светильник обеспечивает фотонный поток 63 мкмоль/с. Растения, выращенные под ним, сохраняют характерные аромат и вкус и легче переносят пересадку и пикировку.",
+          "durationSec": 29
+        }
+      },
+      "purchase": {
+        "showPackage": false,
+        "price": null,
+        "stock": null,
+        "shelfLocation": null
+      },
+      "group": "luminaires",
+      "shape": "linear",
+      "shortName": "Линейный · 35 Вт",
+      "summary": "Мощный метровый фитосветильник полного спектра (63 мкмоль/с) для дома и теплиц.",
+      "chips": [
+        "35 Вт",
+        "97 см",
+        "63 мкмоль/с"
+      ],
+      "reviews": [
+        {
+          "id": "b0069719-t1",
+          "kind": "text",
+          "date": "2026-04-15",
+          "title": "Яркий свет не бьёт по глазам",
+          "quote": "Отличная. Очень довольна покупкой, рекомендую, светит ярко, освещает очень хорошо, по глазам свет не бьёт."
+        },
+        {
+          "id": "b0069719-t2",
+          "kind": "text",
+          "date": "2026-05-07",
+          "title": "Два месяца ежедневной подсветки",
+          "quote": "Хорошая фитолампа. Лёгкое подключение, свет качественный, рассада реально растёт. Качественный разъём и шнур. Работает каждый день по 10–12 часов уже 2 месяца."
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "all",
+      "label": "Весь стенд",
+      "note": null
+    },
+    {
+      "id": "luminaires",
+      "label": "Светильники",
+      "note": null
+    },
+    {
+      "id": "lamps_e27",
+      "label": "Лампы E27",
+      "note": null
+    },
+    {
+      "id": "cables",
+      "label": "Кабели и патроны",
+      "note": null
+    }
+  ]
+}

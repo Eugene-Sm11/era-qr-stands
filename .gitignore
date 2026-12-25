@@ -1,0 +1,12 @@
+.DS_Store
+._*
+__MACOSX/
+Thumbs.db
+.surge/
+.env
+.env.*
+*.msg
+*.zip
+__pycache__/
+
+/dist/
