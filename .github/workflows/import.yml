@@ -1,0 +1,28 @@
+name: Импорт каталога ЭРА
+on:
+  push:
+    branches: [import-stand-catalog]
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.repository == 'Eugene-Sm11/era-qr-stands' && github.actor == 'Eugene-Sm11'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Перенести проверенные исходники и медиа
+        run: |
+          set -eu
+          cp catalog-source.zip import_media.py "$RUNNER_TEMP/"
+          test "$(git rev-parse origin/main)" = "53c597c7cabdd963686405582f63bad762b3a7d0"
+          git switch --detach origin/main
+          python3 "$RUNNER_TEMP/import_media.py"
+          git add .gitignore README.md build_site.py check_catalog.py public
+          test "$(git write-tree)" = "f79d52defa8f35d530e5af2aef09f37b7e7d59b9"
+          node --check public/app.js
+          python3 build_site.py
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Добавить каталог ЭРА, аудиогиды и видеоотзывы"
+          git push origin HEAD:refs/heads/main
