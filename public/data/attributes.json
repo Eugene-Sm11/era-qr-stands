@@ -1,0 +1,205 @@
+[
+  {
+    "key": "powerW",
+    "label": "Мощность",
+    "unit": "Вт",
+    "type": "num",
+    "section": "main"
+  },
+  {
+    "key": "photonFluxUmolS",
+    "label": "Фотосинтетический фотонный поток",
+    "unit": "мкмоль/с",
+    "type": "num",
+    "section": "main"
+  },
+  {
+    "key": "photonFluxMethod",
+    "label": "Метод расчёта потока",
+    "unit": "",
+    "type": "text",
+    "section": "main"
+  },
+  {
+    "key": "colorTemperatureK",
+    "label": "Цветовая температура",
+    "unit": "К",
+    "type": "num",
+    "section": "main"
+  },
+  {
+    "key": "base",
+    "label": "Цоколь или патрон",
+    "unit": "",
+    "type": "text",
+    "section": "main"
+  },
+  {
+    "key": "spectrum",
+    "label": "Спектр",
+    "unit": "",
+    "type": "text",
+    "section": "main"
+  },
+  {
+    "key": "cableLengthM",
+    "label": "Длина кабеля",
+    "unit": "м",
+    "type": "num",
+    "section": "main"
+  },
+  {
+    "key": "lengthM",
+    "label": "Длина ленты",
+    "unit": "м",
+    "type": "num",
+    "section": "main"
+  },
+  {
+    "key": "timer",
+    "label": "Таймер",
+    "unit": "",
+    "type": "text",
+    "section": "main"
+  },
+  {
+    "key": "ratedLoadW",
+    "label": "Предельная мощность нагрузки",
+    "unit": "Вт",
+    "type": "num",
+    "section": "main"
+  },
+  {
+    "key": "maxWeightKg",
+    "label": "Предельная масса",
+    "unit": "кг",
+    "type": "num",
+    "section": "main"
+  },
+  {
+    "key": "warrantyYears",
+    "label": "Гарантия",
+    "unit": "лет",
+    "type": "num",
+    "section": "main"
+  },
+  {
+    "key": "lightColor",
+    "label": "Оттенок свечения",
+    "unit": "",
+    "type": "text",
+    "section": "more"
+  },
+  {
+    "key": "ra",
+    "label": "Индекс цветопередачи Ra",
+    "unit": "",
+    "type": "text",
+    "section": "more"
+  },
+  {
+    "key": "panelCount",
+    "label": "Количество лепестков",
+    "unit": "шт.",
+    "type": "num",
+    "section": "more"
+  },
+  {
+    "key": "panelRotationMaxDeg",
+    "label": "Угол поворота лепестка",
+    "unit": "°",
+    "type": "num",
+    "section": "more"
+  },
+  {
+    "key": "ledsPerPanel",
+    "label": "Светодиоды на лепестке",
+    "unit": "шт.",
+    "type": "num",
+    "section": "more"
+  },
+  {
+    "key": "ledCount",
+    "label": "Количество светодиодов",
+    "unit": "шт.",
+    "type": "num",
+    "section": "more"
+  },
+  {
+    "key": "lifetimeHoursRated",
+    "label": "Номинальный срок службы",
+    "unit": "ч",
+    "type": "num",
+    "section": "more"
+  },
+  {
+    "key": "voltageV",
+    "label": "Напряжение",
+    "unit": "В",
+    "type": "range",
+    "section": "more"
+  },
+  {
+    "key": "ip",
+    "label": "Степень защиты",
+    "unit": "",
+    "type": "text",
+    "section": "more"
+  },
+  {
+    "key": "dimensionsMm",
+    "label": "Габариты",
+    "unit": "мм",
+    "type": "text",
+    "section": "more"
+  },
+  {
+    "key": "mounting",
+    "label": "Крепление",
+    "unit": "",
+    "type": "text",
+    "section": "more"
+  },
+  {
+    "key": "dimmable",
+    "label": "Диммирование",
+    "unit": "",
+    "type": "bool",
+    "section": "more"
+  },
+  {
+    "key": "bodyColor",
+    "label": "Цвет корпуса",
+    "unit": "",
+    "type": "text",
+    "section": "more"
+  },
+  {
+    "key": "recommendedDistanceCm",
+    "label": "Расстояние до растений",
+    "unit": "см",
+    "type": "num",
+    "section": "more"
+  },
+  {
+    "key": "coverageM2",
+    "label": "Площадь освещения",
+    "unit": "м²",
+    "type": "num",
+    "section": "more"
+  },
+  {
+    "key": "netWeightG",
+    "label": "Масса нетто",
+    "unit": "г",
+    "type": "num",
+    "section": "more"
+  },
+  {
+    "key": "features",
+    "label": "Оснащение",
+    "unit": "",
+    "type": "list",
+    "section": "more"
+  }
+]

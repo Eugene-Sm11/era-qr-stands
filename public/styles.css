@@ -1696,3 +1696,10 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
 }
+
+.era-variants { padding: 14px 0 4px; margin: 0 var(--gutter); }
+.era-variants strong { font-size: 15px; }
+.era-variants div { display:flex; flex-wrap:wrap; gap:7px; margin-top:9px; }
+.era-variants a { color:inherit; border:1px solid var(--border-default); padding:9px 13px; border-radius:20px; font-size:13px; text-decoration:none;}
+.era-variants a[aria-current] { background:#252b34; color:white; border-color:#252b34 }
+.era-count {font-size:12px; font-weight:600; color:#b31924; margin:4px 0}

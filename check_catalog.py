@@ -4,6 +4,20 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parent / "public"
 catalog = json.loads((root / "data/catalog.json").read_text(encoding="utf-8"))
+# В старой выгрузке все данные находятся в одном файле. Для новой версии
+# собираем тот же объект в памяти, чтобы проверить связи и файлы отзывов.
+data_files = {"data/catalog.json", "data/deployment.json"}
+if catalog.get("layout") == "stands-v3":
+    for part in ("products", "stands", "attributes", "groups", "reviews"):
+        name = f"data/{part}.json"
+        data_files.add(name)
+        catalog[part] = json.loads((root / name).read_text(encoding="utf-8"))
+    reviews = catalog.pop("reviews")
+    product_ids = {item["id"] for item in catalog["products"]}
+    if reviews.keys() != product_ids:
+        raise SystemExit("Проверьте соответствие ID в products.json и reviews.json")
+    for item in catalog["products"]:
+        item["reviews"] = reviews[item["id"]]
 products = catalog["products"]
 by_id = {item["id"]: item for item in products}
 errors = []

@@ -9,7 +9,8 @@ const storyDialog = document.querySelector('#story-dialog');
 const storyContent = document.querySelector('#story-content');
 const guideAudio = document.querySelector('#guide-audio');
 
-const query = new URLSearchParams(location.search);
+const demo = window.__ERA_LOCAL;
+const query = new URLSearchParams(demo?.search || location.search);
 const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 const preview = local && query.get('preview') === '1';
 const ua = navigator.userAgent;
@@ -70,7 +71,7 @@ const key = value => String(value ?? '').normalize('NFKC').toLowerCase().replace
 const localAsset = path => typeof path === 'string'
   && /^assets\/(?:[\w.-]+\/)*[\w.-]+$/.test(path)
   && !path.split('/').some(part => part === '..' || part === '.')
-  ? './' + path : '';
+  ? (demo ? demo.urls[path] || '' : './' + path) : '';
 
 const mediaUrl = localAsset;
 
@@ -95,10 +96,36 @@ const related = item => (item.relatedProductIds || [])
   .map(find)
   .filter(candidate => candidate && candidate.id !== item.id);
 
+// Вкладки и серии решают разные задачи. У артикула может быть несколько вкладок.
+const inGroup = (p, id) => id === 'all' || (p.groupIds || [p.group]).includes(id);
+function modelsFor(group) {
+  const seen = new Set();
+  return available.filter(item => {
+    if (!inGroup(item, group)) return false;
+    if (!item.series) return true;
+    if (seen.has(item.series)) return false;
+    seen.add(item.series);
+    return true;
+  });
+}
+function seriesOf(item) {
+  return item.series ? available.filter(p => p.series === item.series) : [];
+}
+function variantLinks(item) {
+  const family = seriesOf(item);
+  if (family.length < 2) return '';
+  return `<nav class="era-variants" aria-label="Варианты товара">
+    <strong>${e(item.series)}</strong><div>${family.map(p => `<a href="#model/${idEnc(p)}" data-open-model="${e(p.id)}" ${p.id === item.id ? 'aria-current="page"' : ''}>${e(p.variant || p.article)}</a>`).join('')}</div>
+  </nav>`;
+}
 const videoReviewCount = item => visibleReviews(item).filter(r => r.kind === 'video').length;
 
 function compatibleSectionData(item) {
   if (!item) return { title: '', subtitle: '', items: [] };
+  if (Array.isArray(item.manualRelatedIds)) {
+    const linked = item.manualRelatedIds.map(id => available.find(other => other.id === id && id !== item.id)).filter(Boolean);
+    return { title: 'Подходящие товары', subtitle: '', items: linked };
+  }
   const base = String(attrs(item).base || '').toUpperCase();
   const isE27Lamp = item.kind === 'grow_light' && base.includes('E27');
   const isE27Accessory = item.kind === 'accessory' && base.includes('E27');
@@ -131,7 +158,7 @@ function compatibleSectionData(item) {
 const idEnc = item => encodeURIComponent(item.id);
 const displayName = item => e(item.name || item.sku || item.skuAsProvided || item.id);
 const shortName = item => e(item.shortName || item.name || item.sku || item.id);
-const skuCode = item => e(item.sku || item.skuAsProvided || item.id);
+const skuCode = item => e(item.sku || item.skuAsProvided || item.article || '');
 const attrs = item => item.attributes || {};
 const unit = (v, label) => v == null || v === '' ? '' : `${e(v)} ${label}`;
 const fmtNum = n => Number(n).toLocaleString('ru-RU');
@@ -357,15 +384,23 @@ function renderAudioDock() {
   audioDock.hidden = false;
   const audio = item.media?.audio || {};
   const hasAudioFile = Boolean(audioSrcFor(item));
+  if (!hasAudioFile && !audio.transcript?.trim()) {
+    audioDock.hidden = true;
+    audioDock.replaceChildren();
+    return;
+  }
   const totalDur = audioDuration(item);
   const pct = audioProgressPercent(totalDur);
 
-  let titleText = onStandView ? shortName(item) : 'Послушать о модели';
+  let titleText = onStandView ? shortName(item) : 'Аудиогид';
   let subText = totalDur > 0
     ? `${audioState.currentTime > 0 ? `${fmtTime(audioState.currentTime)} / ` : ''}${fmtTime(totalDur)} · ${fmtRate(audioState.rate)}`
     : 'Нажмите ▶ или →А для текста';
 
-  if (audioState.error) {
+  if (!hasAudioFile) {
+    titleText = 'Текст аудиогида';
+    subText = 'Нажмите, чтобы прочитать';
+  } else if (audioState.error) {
     titleText = 'Аудио не загрузилось';
     subText = 'Можно прочитать расшифровку по кнопке →А';
   } else if (audioState.pausedByVideo) {
@@ -487,7 +522,7 @@ function visibleReviews(item) {
 }
 
 function buildStandVideos(groupId = 'all') {
-  const pool = groupId === 'all' ? available : available.filter(i => i.group === groupId);
+  const pool = groupId === 'all' ? available : available.filter(i => inGroup(i, groupId));
   const real = pool.flatMap(item =>
     visibleReviews(item)
       .filter(r => r.kind === 'video')
@@ -497,7 +532,7 @@ function buildStandVideos(groupId = 'all') {
 }
 
 function buildSiblingVideos(item) {
-  const siblings = available.filter(c => c.id !== item.id && c.group === item.group);
+  const siblings = available.filter(c => c.id !== item.id && (item.groupIds || [item.group]).some(id => inGroup(c, id)));
   const real = siblings.flatMap(s =>
     visibleReviews(s)
       .filter(r => r.kind === 'video')
@@ -601,7 +636,7 @@ function renderModelReviews(item) {
       </div>
       <div class="empty-reviews-card">
         <h3>По этой модели отзывы ещё собираются</h3>
-        <p>Вы можете послушать короткий аудиогид сверху или посмотреть фото и характеристики.${siblingVideos.length ? ' А ниже — видео от покупателей по похожим моделям ЭРА:' : ''}</p>
+        <p>${audioSrcFor(item) ? 'Вы можете послушать короткий аудиогид сверху или посмотреть фото и характеристики.' : 'Посмотрите фотографии и характеристики товара.'}${siblingVideos.length ? ' А ниже — видео от покупателей по похожим моделям ЭРА:' : ''}</p>
       </div>
       ${siblingVideos.length ? `
         <div class="reviews-rail">${siblingVideos.map((v, i) => renderVideoTile(v, i, 'sibling', false)).join('')}</div>
@@ -849,22 +884,22 @@ function standScreen() {
     return `<section class="page"><h1>Модели готовятся</h1><p class="lead">Для этого стенда пока нет опубликованных карточек.</p></section>`;
   }
   const groups = (catalog.groups || [{ id: 'all', label: 'Весь стенд', note: null }]).filter(g =>
-    g.id === 'all' || available.some(item => item.group === g.id)
+    g.id === 'all' || available.some(item => inGroup(item, g.id))
   );
   const currentGroup = groups.find(g => g.id === route.group) || groups[0];
-  const filtered = currentGroup.id === 'all' ? available : available.filter(item => item.group === currentGroup.id);
+  const filtered = modelsFor(currentGroup.id);
 
   return `<section class="page">
     <div>
-      <span class="eyebrow">Помощник у стенда ЭРА</span>
-      <h1>Что есть на этом стенде</h1>
-      <p class="lead">Выберите модель — внутри фото, аудиогид и отзывы покупателей.</p>
+      <span class="eyebrow">${e(catalog.copy?.tag || 'Помощник у стенда ЭРА')}</span>
+      <h1>${e(catalog.copy?.heading || 'Что есть на этом стенде')}</h1>
+      <p class="lead">${e(catalog.copy?.lead || 'Выберите модель — внутри фото, аудиогид и отзывы покупателей.')}</p>
     </div>
 
     ${groups.length > 1 ? `
       <nav class="pill-row" aria-label="Категории товаров">
         ${groups.map(g => {
-          const count = g.id === 'all' ? available.length : available.filter(item => item.group === g.id).length;
+          const count = modelsFor(g.id).length;
           return `<a class="pill" href="#stand/${e(g.id)}" ${g.id === currentGroup.id ? 'aria-current="true"' : ''}>
             <span>${e(g.label)}</span><span class="pill-count">${count}</span>
           </a>`;
@@ -878,6 +913,7 @@ function standScreen() {
         const cardImg = coverSrc ? item.media.cover : item.media?.product;
         const badges = cardSpecBadges(item, 2);
         const vCount = videoReviewCount(item);
+        const options = seriesOf(item).length;
         return `
         <a class="sku-card" href="#model/${idEnc(item)}" data-open-model="${e(item.id)}">
           <div class="sku-thumb">
@@ -892,7 +928,7 @@ function standScreen() {
           </div>
           <div class="sku-body">
             <div>
-              <div class="sku-name">${shortName(item)}</div>
+              <div class="sku-name">${shortName(item)}</div>${options > 1 ? `<div class="era-count">Вариантов на стенде — ${options}</div>` : ''}
               <div class="sku-meta">${e((item.chips || []).slice(0, 2).join(' · '))}</div>
             </div>
             ${item.article ? `<div class="sku-art">${e(item.article)}</div>` : ''}
@@ -1136,7 +1172,7 @@ function modelScreen() {
   const compat = compatibleSectionData(item);
   const facts = quickFacts(item);
 
-  const basicSpecs = [
+  let basicSpecs = [
     ['Мощность', unit(a.powerW, 'Вт')],
     ['Фотосинтетический фотонный поток', a.photonFluxUmolS == null ? '' : `${unit(a.photonFluxUmolS, 'мкмоль/с')}${a.photonFluxMethod ? `<small>${e(a.photonFluxMethod)}</small>` : ''}`],
     ['Цветовая температура', unit(a.colorTemperatureK, 'К')],
@@ -1150,7 +1186,7 @@ function modelScreen() {
     ['Гарантия', years(a.warrantyYears)]
   ];
 
-  const extraSpecs = [
+  let extraSpecs = [
     ['Оттенок свечения', e(a.lightColor)],
     ['Индекс цветопередачи Ra', e(a.ra)],
     ['Лепестки', a.panelCount != null ? `${e(a.panelCount)} шт.${a.panelRotationMaxDeg ? `, до ${e(a.panelRotationMaxDeg)}°` : ''}` : ''],
@@ -1165,13 +1201,30 @@ function modelScreen() {
     ['Оснащение', (a.features || []).length ? a.features.map(e).join(', ') : '']
   ];
 
+  if (catalog.attributes?.length) {
+    // Порядок, названия, единицы и видимость задаёт справочник редактора.
+    const rows = area => catalog.attributes.filter(d => d.section === area).map(d => {
+      const raw = a[d.key];
+      if (raw == null || raw === '' || (Array.isArray(raw) && !raw.length)) return [e(d.label), ''];
+      let value = raw;
+      if (d.type === 'range') {
+        if (raw.min == null || raw.max == null) return [e(d.label), ''];
+        value = raw.min === raw.max ? raw.min : raw.min + '–' + raw.max;
+      } else if (d.type === 'bool') value = raw ? 'Да' : 'Нет';
+      else if (Array.isArray(raw)) value = raw.join(', ');
+      if (d.key === 'warrantyYears' && d.unit === 'лет') return [e(d.label), years(raw)];
+      return [e(d.label), e(value) + (d.unit ? ' ' + e(d.unit) : '')];
+    });
+    basicSpecs = rows('main');
+    extraSpecs = rows('more');
+  }
   return `<section class="page model-page">
     <div class="model-bar">
       <a class="back" href="#stand"><span aria-hidden="true">‹</span> Все модели</a>
       ${item.article ? `<button type="button" class="art-chip" data-copy="${e(item.article)}" aria-label="Скопировать артикул ${e(item.article)}">Арт. ${e(item.article)}</button>` : ''}
     </div>
 
-    ${renderPhotoCarousel(item, false)}
+    ${renderPhotoCarousel(item, Boolean(item.media?.light?.show && item.media.light.on && item.media.light.off))}
 
     <div class="model-head">
       <div class="model-sku">${skuCode(item)}</div>
@@ -1180,6 +1233,7 @@ function modelScreen() {
       ${item.summary ? `<p class="model-summary">${e(item.summary)}</p>` : ''}
     </div>
 
+    ${variantLinks(item)}
     ${renderConstruction(item)}
     ${renderModelReviews(item)}
     ${renderInstallation(item)}
@@ -1201,6 +1255,7 @@ function modelScreen() {
             <div class="article-col">
               <small>Артикул на коробке</small>
               <strong>${e(item.article)}</strong>
+              ${item.gtin ? `<small>GTIN ${e(item.gtin)}</small>` : ''}
               <button type="button" class="copy-btn" data-copy="${e(item.article)}">Скопировать артикул</button>
               <p class="copy-status" data-copy-note role="status"></p>
             </div>
@@ -1275,9 +1330,9 @@ function closeSheet(restore = false) {
 }
 
 function openStandMenu(trigger) {
-  const groups = (catalog.groups || []).filter(g => g.id === 'all' || available.some(item => item.group === g.id));
+  const groups = (catalog.groups || []).filter(g => g.id === 'all' || available.some(item => inGroup(item, g.id)));
   const groupBtns = groups.map(g => {
-    const count = g.id === 'all' ? available.length : available.filter(item => item.group === g.id).length;
+    const count = modelsFor(g.id).length;
     return `<a class="button outline menu-group-btn" href="#stand/${e(g.id)}"><span>${e(g.label)}</span><span class="menu-group-count">${count}</span></a>`;
   }).join('');
 
@@ -1451,16 +1506,34 @@ async function loadCatalog() {
   gettingCatalog = true;
   screen.innerHTML = '<p class="message" role="status">Загрузка…</p>';
   try {
-    const response = await fetch('./data/catalog.json');
-    if (!response.ok) throw new Error('Catalog unavailable');
-    catalog = await response.json();
+    const readPart = async name => {
+      const response = await fetch('./data/' + name + '.json', {cache: 'no-cache'});
+      if (!response.ok) throw new Error('Catalog unavailable');
+      return response.json();
+    };
+    catalog = demo ? demo.catalog : await readPart('catalog');
+    if (!demo && catalog.layout === 'stands-v3') {
+      const [products, groups, stands, attributes, reviews] = await Promise.all(
+        ['products','groups','stands','attributes','reviews'].map(readPart)
+      );
+      for (const p of products) p.reviews = reviews[p.id] || [];
+      Object.assign(catalog,{products,groups,stands,attributes});
+    }
+    const projectLabel = $('.project');
+    if (projectLabel) projectLabel.textContent = catalog.copy?.brand || 'Ближе к свету';
+    if (catalog.project) document.title = catalog.project;
     const requested = query.get('stand') || '';
     stand = Object.hasOwn(catalog.stands, requested) ? requested : catalog.defaultStand;
+    if (requested && catalog.retiredStands?.includes(requested) && !Object.hasOwn(catalog.stands, requested)) {
+      screen.innerHTML = '<section class="page"><h1>Этот стенд больше не обслуживается</h1><p>Проверьте QR-код на стенде.</p></section>';
+      return;
+    }
     const byId = new Map(catalog.products.map(item => [item.id, item]));
     available = [...new Set(catalog.stands[stand].uniqueProductIds)]
       .map(pid => byId.get(pid))
       .filter(item => item && catalog.publicStatuses.includes(item.status))
       .sort((a, b) => {
+        if (catalog.stands[stand].manualOrder) return 0;
         const va = videoReviewCount(a);
         const vb = videoReviewCount(b);
         if ((vb > 0) !== (va > 0)) return vb > 0 ? 1 : -1;
@@ -1484,26 +1557,6 @@ async function loadCatalog() {
   }
 }
 
-async function desktopQr() {
-  try {
-    const response = await fetch('./data/deployment.json');
-    if (!response.ok) return;
-    const config = await response.json();
-    if (!config.publicUrl) return;
-    const linkUrl = new URL(config.publicUrl);
-    if (linkUrl.protocol !== 'https:') return;
-    const requested = query.get('stand') || '';
-    const variant = ['small', 'medium', 'large'].includes(requested) ? requested : 'small';
-    linkUrl.searchParams.set('stand', variant);
-    const qr = localAsset(config.qrByStand?.[variant]);
-    $('#desktop-qr').innerHTML = `${qr ? `<img src="${qr}" alt="QR-код для входа со смартфона">` : ''}
-      <a class="button outline" href="${e(linkUrl.href)}">Ссылка для смартфона</a>`;
-  } catch {
-    // Desktop invitation works without deployment.json URL.
-  }
-}
-
-/* ==================== EVENTS ==================== */
 document.addEventListener('load', event => {
   if (event.target.matches?.('img[data-photo]')) {
     event.target.classList.add('loaded');

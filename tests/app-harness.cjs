@@ -4,7 +4,8 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 
-const raw = fs.readFileSync('public/data/catalog.json','utf8');
+const load = name => JSON.parse(fs.readFileSync('public/data/'+name+'.json','utf8'));
+const reviews=load('reviews'), raw=JSON.stringify({...load('catalog'),groups:load('groups'),attributes:load('attributes'),stands:load('stands'),products:load('products').map(p=>({...p,reviews:reviews[p.id]}))});
 const source = fs.readFileSync('public/app.js','utf8');
 const script = new vm.Script(source, { filename: 'public/app.js' });
 function fixture() { return JSON.parse(raw); }
@@ -49,10 +50,10 @@ class Element {
   pause() { if (!this.paused) { this.paused = true; this.emit('pause'); } }
 }
 
-async function start(url='', {data=fixture(), fail=false}={}) {
+async function start(url='', {data=fixture(), fail=false, demo}={}) {
   const document = new Element(), window = new Element();
   document.documentElement = new Element();
-  window.scrollTo = () => {};
+  window.__ERA_LOCAL=demo;window.scrollTo = () => {};
   const add = (sel, scope=document) => {
     const node = new Element();
     scope.childrenBySelector.set(sel,node);
@@ -70,7 +71,10 @@ async function start(url='', {data=fixture(), fail=false}={}) {
     fetch: async path => {
       requests.push(path);
       if(fail && requests.length===1) return {ok:false,status:503};
-      return {ok:true, json:async()=>data};
+      const k=path.split('/').pop().split('.')[0];
+      if(k==='catalog'){const {products,attributes,groups,stands,...cat}=data;return {ok:true,json:async()=>cat}}
+      const part=k==='reviews'?Object.fromEntries(data.products.map(p=>[p.id,p.reviews])):data[k];
+      return {ok:true,json:async()=>part};
     },
     setTimeout: fn=>timers.push(fn), requestAnimationFrame:()=>1, cancelAnimationFrame:()=>{}
   });

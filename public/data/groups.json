@@ -1,0 +1,22 @@
+[
+  {
+    "id": "all",
+    "label": "Весь стенд",
+    "note": null
+  },
+  {
+    "id": "luminaires",
+    "label": "Светильники",
+    "note": null
+  },
+  {
+    "id": "lamps_e27",
+    "label": "Лампы E27",
+    "note": null
+  },
+  {
+    "id": "cables",
+    "label": "Кабели и патроны",
+    "note": null
+  }
+]

@@ -3,12 +3,12 @@ import shutil
 import tempfile
 from pathlib import Path
 
-from check_catalog import files, root
+from check_catalog import data_files, files, root
 
 
 def build():
     output = root.parent / "dist"
-    pages = {"index.html", "styles.css", "app.js", "data/catalog.json", "data/deployment.json"}
+    pages = {"index.html", "styles.css", "app.js"} | data_files
     with tempfile.TemporaryDirectory(dir=root.parent) as stage:
         tree = Path(stage) / "dist"
         for name in sorted(pages | files):

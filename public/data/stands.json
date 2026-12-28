@@ -1,0 +1,72 @@
+{
+  "small": {
+    "name": "Маленький",
+    "uniqueProductIds": [
+      "fito-10w-t5-pfr-slim-gr",
+      "fito-35w-ra90",
+      "fito-18w-t5-ra90",
+      "fito-hanger",
+      "fito-holder-e27-3-m",
+      "B0061430",
+      "fito-20w-ra90-e27",
+      "fito-4x10w-line-ra90-timer",
+      "fito-40w-aled-ral"
+    ],
+    "uniqueCount": 9
+  },
+  "medium": {
+    "name": "Средний",
+    "uniqueProductIds": [
+      "fito-10w-t5-pfr-slim-gr",
+      "fito-40w-aled-ral",
+      "fito-strip-light-ra90-27w-3m-12v-ip65",
+      "fito-20w-ra90-e27",
+      "fito-25w-rb-e27",
+      "fito-4x10w-line-ra90-timer",
+      "B0061430",
+      "fito-holder-cap-light",
+      "fito-e27-clip",
+      "fito-holder-e27-3-m",
+      "fito-hanger",
+      "ft-c7-plug-3",
+      "fito-9w-t5-ra90",
+      "fito-14w-t5-ra90",
+      "fito-35w-ra90"
+    ],
+    "uniqueCount": 15
+  },
+  "large": {
+    "name": "Большой",
+    "uniqueProductIds": [
+      "fito-10w-t5-pl-slim-gr",
+      "fito-10w-t5-pfr-slim-gr",
+      "fito-40w-aled-ral",
+      "fito-80w-ra90-led-y",
+      "fito-strip-light-ra90-27w-3m-12v-ip65",
+      "fito-strip-light-rb-45w-5m-12v-ip65",
+      "fito-20w-ra90-e27",
+      "fito-25w-rb-e27",
+      "fito-4x10w-line-ra90-timer",
+      "fito-24w-rb-e27-fold",
+      "B0061430",
+      "fito-65w-pfr-e27-gr",
+      "fito-holder-cap-light",
+      "fito-e27-clip",
+      "fito-18w-ra90-e27",
+      "4x-iec-c7-2pin-timer",
+      "fito-holder-e27-1-5-m",
+      "fito-holder-e27-3-m",
+      "ft-c7-plug-1-5",
+      "fito-hanger",
+      "ft-c7-plug-3",
+      "fito-9w-t5-ra90",
+      "fito-14w-t5-ra90",
+      "fito-18w-t5-ra90",
+      "fito-9w-t5-n",
+      "fito-14w-t5-n",
+      "fito-16w-t5-n",
+      "fito-35w-ra90"
+    ],
+    "uniqueCount": 28
+  }
+}
