@@ -309,6 +309,7 @@ function updateAudioProgressDom() {
   const sub = $('[data-audio-sub]', audioDock);
   const pct = audioState.duration > 0 ? Math.min(100, (audioState.currentTime / audioState.duration) * 100) : 0;
   if (fill) fill.style.width = `${pct}%`;
+  $('[data-audio-seek]', audioDock)?.setAttribute('aria-valuenow', String(Math.round(pct)));
   if (sub && !audioState.error && !audioState.pausedByVideo && !audioState.autoplayBlocked) {
     sub.textContent = audioState.duration > 0
       ? `${fmtTime(audioState.currentTime)} / ${fmtTime(audioState.duration)} · ${fmtRate(audioState.rate)}`
@@ -449,13 +450,8 @@ function topicsForItem(item) {
   return REVIEW_TOPICS;
 }
 
-function standHasRealReviews() {
-  return available.some(item => (item.reviews || []).length > 0);
-}
-
 function isModelWithoutReviews(item) {
-  if (item?.reviewsStatus === 'none') return true;
-  return standHasRealReviews() && !(item?.reviews || []).length;
+  return item?.reviewsStatus === 'none' || !item?.reviews?.length;
 }
 
 function buildStandVideos(groupId = 'all') {
@@ -465,18 +461,7 @@ function buildStandVideos(groupId = 'all') {
       .filter(r => r.kind === 'video')
       .map(r => ({ ...r, modelId: item.id, modelLabel: item.shortName || item.name }))
   );
-  if (real.length) return real.slice(0, 10);
-  if (standHasRealReviews()) return [];
-
-  const m1 = pool.find(i => i.id === 'B0061430') || pool.find(i => i.kind === 'grow_light') || pool[0];
-  const m2 = pool.find(i => i.id !== m1?.id && i.kind === 'grow_light') || pool[1] || m1;
-  const m3 = pool.find(i => i.id !== m1?.id && i.id !== m2?.id) || pool[2] || m1;
-  const slots = [
-    m1 && { id: 'slot-v1', isSlot: true, kind: 'video', topic: m1.kind === 'accessory' ? 'installation' : 'light', title: m1.kind === 'accessory' ? 'Как подключили дома' : 'Свет вечером в комнате', note: 'Слот под реальный вертикальный видеоотзыв (9:16) покупателя.', modelId: m1.id, modelLabel: m1.shortName || m1.name },
-    m2 && m2.id !== m1?.id && { id: 'slot-v2', isSlot: true, kind: 'video', topic: 'home', title: 'Над цветами на подоконнике', note: 'Слот под вертикальный видеоотзыв владельца.', modelId: m2.id, modelLabel: m2.shortName || m2.name },
-    m3 && m3.id !== m1?.id && m3.id !== m2?.id && { id: 'slot-v3', isSlot: true, kind: 'video', topic: 'installation', title: 'Как закрепили на полке', note: 'Слот под вертикальный видеоотзыв об установке на полке или окне.', modelId: m3.id, modelLabel: m3.shortName || m3.name }
-  ].filter(Boolean);
-  return slots;
+  return real.slice(0, 10);
 }
 
 function buildSiblingVideos(item) {
@@ -486,46 +471,15 @@ function buildSiblingVideos(item) {
       .filter(r => r.kind === 'video')
       .map(r => ({ ...r, modelId: s.id, modelLabel: s.shortName || s.name, fromSibling: true }))
   );
-  if (real.length) return real.slice(0, 6);
-  return siblings.slice(0, 3).map((s, idx) => ({
-    id: `slot-sib-${idx}`,
-    isSlot: true,
-    kind: 'video',
-    topic: s.kind === 'accessory' ? 'installation' : 'light',
-    title: s.kind === 'accessory' ? 'Установка вживую' : 'Как светит в комнате',
-    note: 'Видеоотзыв по похожей модели из этой же серии ЭРА.',
-    modelId: s.id,
-    modelLabel: s.shortName || s.name,
-    fromSibling: true
-  }));
+  return real.slice(0, 6);
 }
 
 function buildModelReviewsData(item) {
   const real = (item.reviews || []).map(r => ({ ...r, modelId: item.id, modelLabel: item.shortName || item.name }));
-  if (real.length) {
-    return {
-      videos: real.filter(r => r.kind === 'video'),
-      texts: real.filter(r => r.kind !== 'video')
-    };
-  }
-
-  const isAccessory = item.kind === 'accessory';
-  const slotVideos = isAccessory ? [
-    { id: 'slot-av1', isSlot: true, kind: 'video', title: 'Как закрепили и подключили', note: 'Слот под вертикальный видеоотзыв (9:16) об установке этого аксессуара.', modelId: item.id, modelLabel: item.shortName || item.name },
-    { id: 'slot-av2', isSlot: true, kind: 'video', title: 'Как выглядит дома с лампой', note: 'Слот под вертикальный видеоотзыв владельца спустя время использования.', modelId: item.id, modelLabel: item.shortName || item.name }
-  ] : [
-    { id: 'slot-lv1', isSlot: true, kind: 'video', title: 'Как светит вечером в комнате', note: 'Слот под вертикальный видеоотзыв (9:16) о свете этой модели.', modelId: item.id, modelLabel: item.shortName || item.name },
-    { id: 'slot-lv2', isSlot: true, kind: 'video', title: 'Над цветами и рассадой дома', note: 'Слот под вертикальный видеоотзыв владельца спустя время использования.', modelId: item.id, modelLabel: item.shortName || item.name }
-  ];
-  const slotTexts = isAccessory ? [
-    { id: 'slot-at1', isSlot: true, kind: 'text', title: 'Удобство крепления и длины кабеля', note: 'Слот под проверенный текстовый отзыв покупателя.' },
-    { id: 'slot-at2', isSlot: true, kind: 'text', title: 'Надёжность в ежедневной работе', note: 'Слот под текстовый отзыв владельца.' }
-  ] : [
-    { id: 'slot-lt1', isSlot: true, kind: 'text', title: 'Впечатления от света и результата', note: 'Слот под проверенный текстовый отзыв покупателя.' },
-    { id: 'slot-lt2', isSlot: true, kind: 'text', title: 'Установка и удобство дома', note: 'Слот под текстовый отзыв владельца.' }
-  ];
-
-  return { videos: slotVideos, texts: slotTexts };
+  return {
+    videos: real.filter(r => r.kind === 'video'),
+    texts: real.filter(r => r.kind !== 'video')
+  };
 }
 
 function renderVideoTile(story, index, scope, compact = false) {
@@ -651,6 +605,10 @@ function closeStory(restore = false) {
   else storyDialog.removeAttribute('open');
   document.documentElement.classList.remove('has-sheet');
   storyContent.replaceChildren();
+  if (audioState.pausedByVideo) {
+    audioState.pausedByVideo = false;
+    renderAudioDock();
+  }
   const prev = storyTrigger;
   storyTrigger = null;
   if (restore && prev?.isConnected) prev.focus({ preventScroll: true });
@@ -1364,9 +1322,12 @@ async function copyArticle(text, trigger) {
     }
     if (note) note.textContent = 'Артикул скопирован.';
     if (trigger?.classList?.contains('art-chip')) {
-      const prev = trigger.textContent;
-      trigger.textContent = 'Скопировано ✓';
-      setTimeout(() => { if (trigger.isConnected) trigger.textContent = prev; }, 1600);
+      const confirmation = 'Скопировано ✓';
+      if (trigger.textContent !== confirmation) {
+        const originalLabel = trigger.textContent;
+        trigger.textContent = confirmation;
+        setTimeout(() => { if (trigger.isConnected) trigger.textContent = originalLabel; }, 1600);
+      }
     }
     track('copy_article', { article: text });
   } catch {
