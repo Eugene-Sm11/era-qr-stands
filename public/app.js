@@ -55,6 +55,7 @@ const audioState = {
   error: false,
   currentTime: 0,
   duration: 0,
+  pendingSeekRatio: null,
   autoplayBlocked: false
 };
 
@@ -94,7 +95,7 @@ const related = item => (item.relatedProductIds || [])
   .map(find)
   .filter(candidate => candidate && candidate.id !== item.id);
 
-const videoReviewCount = item => (item?.reviews || []).filter(r => r.kind === 'video').length;
+const videoReviewCount = item => visibleReviews(item).filter(r => r.kind === 'video').length;
 
 function compatibleSectionData(item) {
   if (!item) return { title: '', subtitle: '', items: [] };
@@ -201,6 +202,7 @@ function pauseAllVideos(except = null) {
 function resetAudioPlayback(keepTour = true) {
   guideAudio.pause();
   guideAudio.removeAttribute('src');
+  guideAudio.preload = 'none';
   guideAudio.load();
   audioState.skuId = null;
   audioState.playing = false;
@@ -209,8 +211,21 @@ function resetAudioPlayback(keepTour = true) {
   audioState.autoplayBlocked = false;
   audioState.currentTime = 0;
   audioState.duration = 0;
+  audioState.pendingSeekRatio = null;
   audioState.transcriptOpen = false;
   if (!keepTour) audioState.autoTour = false;
+}
+
+function selectAudioSource(item, src) {
+  if (audioState.skuId === item.id && guideAudio.getAttribute('src') === src) return false;
+  // Позиция и отложенная перемотка относятся только к выбранной записи.
+  audioState.skuId = item.id;
+  audioState.currentTime = 0;
+  audioState.duration = 0;
+  audioState.pendingSeekRatio = null;
+  audioState.error = false;
+  guideAudio.src = src;
+  return true;
 }
 
 function startAudioForItem(item, { fromAutoTour = false } = {}) {
@@ -220,16 +235,13 @@ function startAudioForItem(item, { fromAutoTour = false } = {}) {
   audioState.pausedByVideo = false;
   audioState.error = false;
   audioState.autoplayBlocked = false;
-  if (audioState.skuId !== item.id || guideAudio.getAttribute('src') !== src) {
-    audioState.skuId = item.id;
-    audioState.currentTime = 0;
-    audioState.duration = 0;
-    guideAudio.src = src;
-  }
+  selectAudioSource(item, src);
   guideAudio.playbackRate = audioState.rate;
   const promise = guideAudio.play();
   if (promise && typeof promise.catch === 'function') {
-    promise.catch(() => {
+    promise.catch(error => {
+      // Пауза при открытии видео и смена карточки могут прервать ещё не завершившийся play().
+      if (error?.name === 'AbortError' || audioState.skuId !== item.id || audioState.pausedByVideo) return;
       audioState.playing = false;
       if (fromAutoTour) audioState.autoplayBlocked = true;
       else audioState.error = true;
@@ -276,43 +288,46 @@ function toggleAutoTour() {
   }
 }
 
+function audioDuration(item = activeAudioItem()) {
+  return audioState.duration || item?.media?.audio?.durationSec || 0;
+}
+
+function audioProgressPercent(duration) {
+  const ratio = audioState.pendingSeekRatio ?? (duration > 0 ? audioState.currentTime / duration : 0);
+  return Math.max(0, Math.min(1, ratio)) * 100;
+}
+
 function seekAudioToRatio(ratio) {
   const item = activeAudioItem();
-  if (!item || !audioSrcFor(item)) return;
+  const src = audioSrcFor(item);
+  if (!src || !Number.isFinite(ratio)) return;
   const clamped = Math.max(0, Math.min(1, ratio));
-  const totalDur = (Number.isFinite(guideAudio.duration) && guideAudio.duration > 0)
-    ? guideAudio.duration
-    : (audioState.duration || item.media?.audio?.durationSec || 0);
-  if (!totalDur) return;
-  const targetSec = clamped * totalDur;
-
-  if (audioState.skuId !== item.id || !guideAudio.getAttribute('src')) {
-    guideAudio.src = audioSrcFor(item);
-    audioState.skuId = item.id;
-    audioState.error = false;
-    const onReady = () => {
-      guideAudio.currentTime = Math.min(targetSec, guideAudio.duration || targetSec);
-      audioState.currentTime = guideAudio.currentTime;
-      updateAudioProgressDom();
-    };
-    guideAudio.addEventListener('loadedmetadata', onReady, { once: true });
-    guideAudio.load();
+  const needsLoad = selectAudioSource(item, src);
+  audioState.currentTime = clamped * audioDuration(item);
+  if (audioState.duration > 0) {
+    guideAudio.currentTime = audioState.currentTime;
   } else {
-    guideAudio.currentTime = targetSec;
+    // Пока загружается файл, запоминаем только последнее положение ползунка.
+    audioState.pendingSeekRatio = clamped;
+    if (needsLoad) {
+      guideAudio.preload = 'metadata';
+      guideAudio.load();
+    }
   }
-  audioState.currentTime = targetSec;
   updateAudioProgressDom();
 }
 
 function updateAudioProgressDom() {
   const fill = $('[data-audio-fill]', audioDock);
   const sub = $('[data-audio-sub]', audioDock);
-  const pct = audioState.duration > 0 ? Math.min(100, (audioState.currentTime / audioState.duration) * 100) : 0;
+  const totalDur = audioDuration();
+  // Шкала и экранный диктор получают одну позицию даже до загрузки метаданных.
+  const pct = audioProgressPercent(totalDur);
   if (fill) fill.style.width = `${pct}%`;
   $('[data-audio-seek]', audioDock)?.setAttribute('aria-valuenow', String(Math.round(pct)));
   if (sub && !audioState.error && !audioState.pausedByVideo && !audioState.autoplayBlocked) {
-    sub.textContent = audioState.duration > 0
-      ? `${fmtTime(audioState.currentTime)} / ${fmtTime(audioState.duration)} · ${fmtRate(audioState.rate)}`
+    sub.textContent = totalDur > 0
+      ? `${fmtTime(audioState.currentTime)} / ${fmtTime(totalDur)} · ${fmtRate(audioState.rate)}`
       : (audioState.playing ? fmtTime(audioState.currentTime) : 'Аудиогид по модели · по нажатию');
   }
 }
@@ -342,8 +357,8 @@ function renderAudioDock() {
   audioDock.hidden = false;
   const audio = item.media?.audio || {};
   const hasAudioFile = Boolean(audioSrcFor(item));
-  const totalDur = audioState.duration || audio.durationSec || 0;
-  const pct = totalDur > 0 ? Math.min(100, (audioState.currentTime / totalDur) * 100) : 0;
+  const totalDur = audioDuration(item);
+  const pct = audioProgressPercent(totalDur);
 
   let titleText = onStandView ? shortName(item) : 'Послушать о модели';
   let subText = totalDur > 0
@@ -408,16 +423,26 @@ function renderAudioDock() {
   `;
 }
 
-guideAudio.addEventListener('loadedmetadata', () => {
-  audioState.duration = guideAudio.duration || 0;
-  guideAudio.playbackRate = audioState.rate;
-  updateAudioProgressDom();
-});
-guideAudio.addEventListener('timeupdate', () => {
+function syncAudioTime() {
+  if (!audioState.skuId) return;
+  if (Number.isFinite(guideAudio.duration) && guideAudio.duration > 0) {
+    audioState.duration = guideAudio.duration;
+  }
+  if (audioState.pendingSeekRatio !== null) {
+    if (!audioState.duration) return;
+    // Реальная длина файла может отличаться от округлённой длительности в каталоге.
+    guideAudio.currentTime = audioState.pendingSeekRatio * audioState.duration;
+    audioState.pendingSeekRatio = null;
+  }
   audioState.currentTime = guideAudio.currentTime || 0;
-  audioState.duration = guideAudio.duration || audioState.duration;
   updateAudioProgressDom();
+}
+
+guideAudio.addEventListener('loadedmetadata', () => {
+  guideAudio.playbackRate = audioState.rate;
+  syncAudioTime();
 });
+guideAudio.addEventListener('timeupdate', syncAudioTime);
 guideAudio.addEventListener('play', () => {
   audioState.playing = true;
   audioState.error = false;
@@ -438,6 +463,7 @@ guideAudio.addEventListener('ended', () => {
 guideAudio.addEventListener('error', () => {
   if (!guideAudio.getAttribute('src')) return;
   audioState.playing = false;
+  audioState.pendingSeekRatio = null;
   audioState.error = true;
   renderAudioDock();
 });
@@ -450,14 +476,20 @@ function topicsForItem(item) {
   return REVIEW_TOPICS;
 }
 
-function isModelWithoutReviews(item) {
-  return item?.reviewsStatus === 'none' || !item?.reviews?.length;
+function visibleReviews(item) {
+  // Счётчик, лента стенда и карточки должны учитывать один и тот же набор отзывов.
+  if (item?.reviewsStatus === 'none' || !Array.isArray(item?.reviews)) return [];
+  return item.reviews.filter(review => {
+    if (!review || review.isSlot) return false;
+    if (review.kind === 'video') return Boolean(mediaUrl(review.src));
+    return [review.title, review.quote, review.note].some(value => typeof value === 'string' && value.trim());
+  });
 }
 
 function buildStandVideos(groupId = 'all') {
   const pool = groupId === 'all' ? available : available.filter(i => i.group === groupId);
   const real = pool.flatMap(item =>
-    (item.reviews || [])
+    visibleReviews(item)
       .filter(r => r.kind === 'video')
       .map(r => ({ ...r, modelId: item.id, modelLabel: item.shortName || item.name }))
   );
@@ -467,7 +499,7 @@ function buildStandVideos(groupId = 'all') {
 function buildSiblingVideos(item) {
   const siblings = available.filter(c => c.id !== item.id && c.group === item.group);
   const real = siblings.flatMap(s =>
-    (s.reviews || [])
+    visibleReviews(s)
       .filter(r => r.kind === 'video')
       .map(r => ({ ...r, modelId: s.id, modelLabel: s.shortName || s.name, fromSibling: true }))
   );
@@ -475,7 +507,7 @@ function buildSiblingVideos(item) {
 }
 
 function buildModelReviewsData(item) {
-  const real = (item.reviews || []).map(r => ({ ...r, modelId: item.id, modelLabel: item.shortName || item.name }));
+  const real = visibleReviews(item).map(r => ({ ...r, modelId: item.id, modelLabel: item.shortName || item.name }));
   return {
     videos: real.filter(r => r.kind === 'video'),
     texts: real.filter(r => r.kind !== 'video')
@@ -558,7 +590,9 @@ function renderStandVideoStrip(groupId) {
 }
 
 function renderModelReviews(item) {
-  if (isModelWithoutReviews(item)) {
+  const { videos, texts } = buildModelReviewsData(item);
+  // Для модели без отзывов оставляем только явно подписанные ролики похожих товаров.
+  if (!videos.length && !texts.length) {
     const siblingVideos = buildSiblingVideos(item);
     return `<section class="section-block" aria-labelledby="model-reviews-title">
       <div>
@@ -574,8 +608,6 @@ function renderModelReviews(item) {
       ` : ''}
     </section>`;
   }
-
-  const { videos, texts } = buildModelReviewsData(item);
 
   return `<section class="section-block" aria-labelledby="model-reviews-title">
     <div>
@@ -606,6 +638,7 @@ function closeStory(restore = false) {
   document.documentElement.classList.remove('has-sheet');
   storyContent.replaceChildren();
   if (audioState.pausedByVideo) {
+    // Убираем «Идёт видео». Аудиогид остаётся на паузе до нажатия пользователя.
     audioState.pausedByVideo = false;
     renderAudioDock();
   }
@@ -662,7 +695,9 @@ function bindStoryVideo() {
 
   const playAttempt = video.play();
   if (playAttempt && typeof playAttempt.catch === 'function') {
-    playAttempt.catch(() => {
+    playAttempt.catch(error => {
+      // Повторный запуск без звука допустим только для открытого ролика.
+      if (error?.name === 'AbortError' || !video.isConnected || !storyDialog.open) return;
       video.muted = true;
       storyMuted = true;
       syncMuteIcon();
@@ -1304,6 +1339,8 @@ function showSheet(title, html, trigger) {
   $('[data-close]', sheet)?.focus();
 }
 
+const copyFeedback = new WeakMap();
+
 async function copyArticle(text, trigger) {
   const note = $('[data-copy-note]', screen);
   try {
@@ -1322,12 +1359,15 @@ async function copyArticle(text, trigger) {
     }
     if (note) note.textContent = 'Артикул скопирован.';
     if (trigger?.classList?.contains('art-chip')) {
-      const confirmation = 'Скопировано ✓';
-      if (trigger.textContent !== confirmation) {
-        const originalLabel = trigger.textContent;
-        trigger.textContent = confirmation;
-        setTimeout(() => { if (trigger.isConnected) trigger.textContent = originalLabel; }, 1600);
-      }
+      // Повторное нажатие продлевает подтверждение. Вернуть артикул может только последний таймер.
+      const feedback = { label: copyFeedback.get(trigger)?.label ?? trigger.textContent };
+      copyFeedback.set(trigger, feedback);
+      trigger.textContent = 'Скопировано ✓';
+      setTimeout(() => {
+        if (copyFeedback.get(trigger) !== feedback) return;
+        copyFeedback.delete(trigger);
+        if (trigger.isConnected) trigger.textContent = feedback.label;
+      }, 1600);
     }
     track('copy_article', { article: text });
   } catch {
@@ -1711,7 +1751,7 @@ audioDock.addEventListener('pointercancel', () => { audioScrubbing = false; });
 audioDock.addEventListener('keydown', event => {
   const bar = event.target.closest('[data-audio-seek]');
   if (!bar) return;
-  const total = audioState.duration || activeAudioItem()?.media?.audio?.durationSec || 0;
+  const total = audioDuration();
   if (!total) return;
   if (event.key === 'ArrowRight') { event.preventDefault(); seekAudioToRatio((audioState.currentTime + 5) / total); }
   else if (event.key === 'ArrowLeft') { event.preventDefault(); seekAudioToRatio((audioState.currentTime - 5) / total); }
