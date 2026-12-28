@@ -392,7 +392,7 @@ function renderAudioDock() {
         <span>Звук по нажатию</span>
         <button type="button" class="tour-toggle" data-auto-tour aria-pressed="${audioState.autoTour}">
           <span aria-hidden="true">🎧</span>
-          <span>Автогид дальше: ${audioState.autoTour ? 'вкл' : 'выкл'}</span>
+          <span>Аудиогид дальше: ${audioState.autoTour ? 'вкл' : 'выкл'}</span>
         </button>
       </div>
       <div class="audio-progress is-seekable ${audioState.playing ? 'is-active' : ''}" data-audio-seek role="slider" aria-label="Перемотка аудиогида" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}" tabindex="0">
